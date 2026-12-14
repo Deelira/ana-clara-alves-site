@@ -1,5 +1,8 @@
 // Novidades do painel — adicione itens novos no topo da lista, com id único.
 window.NOVIDADES=[
+ {id:'estetica-premium-2026-12-14',data:'14/12/2026',titulo:'Página mais alinhada e fácil de ler',
+  texto:'Centralizei e igualei os botões e reforcei o contraste dos textos e do calendário, mantendo as cores delicadas da sua identidade.',
+  comoUsar:'É só abrir a página no celular e conferir.'},
  {id:'logo-tema-claro-2026-12-14',data:'14/12/2026',titulo:'Sua logo corrigida e página sempre clara',
   texto:'Corrigimos a imagem da sua logomarca: agora ela está sem fundo de verdade, limpinha sobre qualquer cor. E a página fica sempre no tema claro e delicado da sua identidade, mesmo se o celular estiver no modo escuro — nada quebra nem fica ilegível.',
   comoUsar:'É só abrir a página normalmente, em qualquer aparelho. Se ainda vir a versão antiga, recarregue a página.'},
