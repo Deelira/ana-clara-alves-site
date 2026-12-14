@@ -1,5 +1,8 @@
 // Novidades do painel — adicione itens novos no topo da lista, com id único.
 window.NOVIDADES=[
+ {id:'tema-aparelho-logo-leve-2026-12-14',data:'14/12/2026',titulo:'Tema do aparelho e logo mais leve',
+  texto:'Sua página e seu painel agora acompanham o tema do celular: claros no modo claro e escuros, mas delicados, no modo escuro. Também otimizamos sua logomarca para carregar bem mais rápido, mantendo a nitidez no topo, na abertura, no rodapé e aqui no painel.',
+  comoUsar:'É só abrir a página normalmente. Se ainda vir a versão antiga, recarregue a página.'},
  {id:'logo-original-2026-12-14',data:'14/12/2026',titulo:'Sua logomarca original na página',
   texto:'Trocamos a imagem da sua marca pelos arquivos originais que você enviou: o símbolo no topo, a logo completa com nome e CRP na abertura e no rodapé, e a borboleta como detalhe delicado. Tudo sem fundo, limpinho sobre qualquer cor.',
   comoUsar:'É só abrir a página e conferir. Se ainda vir a versão antiga, recarregue a página.'},

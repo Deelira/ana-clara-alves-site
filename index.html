@@ -1,14 +1,14 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <title>Ana Clara Alves — Psicóloga Infantojuvenil</title>
 <meta name="description" content="Psicologia infantojuvenil com acolhimento, leveza e confiança. Atendimento em Sousa, Marizópolis e on-line.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:only light;--creme:#F5F2EB;--marrom:#8C6E5A;--marrom2:#5d4636;--verde:#6B8F80;--verde2:#527566;--lilas:#A28DA2;--salvia:#A7AD91;--areia:#D4A373;--linha:#e4d9cb;--card:#fffdf9}
+:root{color-scheme:light dark;--creme:#F5F2EB;--marrom:#8C6E5A;--marrom2:#5d4636;--verde:#6B8F80;--verde2:#527566;--lilas:#A28DA2;--salvia:#A7AD91;--areia:#D4A373;--linha:#e4d9cb;--card:#fffdf9}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{font-family:"DM Sans",system-ui,sans-serif;background:var(--creme);color:var(--marrom2);line-height:1.65;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.serif{font-family:"Aref Ruqaa Ink",Georgia,serif;font-weight:400;line-height:1.2;color:var(--marrom2)}
-a{color:inherit}img{max-width:100%;display:block}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1060px;margin:auto;padding:0 22px}
 header{position:sticky;top:0;z-index:20;background:rgba(245,242,235,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
@@ -101,23 +101,69 @@ footer .cred{margin-top:26px;padding-top:20px;border-top:1px solid rgba(245,239,
 .divisor span{height:1px;width:min(150px,28vw);background:linear-gradient(90deg,transparent,var(--areia))}
 .divisor span:last-child{background:linear-gradient(90deg,var(--areia),transparent)}
 .divisor img{width:30px;opacity:.9}
-footer .fcartao{background:#F5F2EB;border-radius:26px;padding:22px 26px 18px;width:min(430px,94vw);margin:0 auto 20px;box-shadow:0 16px 36px rgba(0,0,0,.18)}
+footer .fcartao{background:#F5F2EB;border-radius:26px;padding:22px 26px 18px;width:min(430px,100%);margin:0 auto 20px;box-shadow:0 16px 36px rgba(0,0,0,.18)}
 footer .fcartao img{width:100%}
+
+/* Tema conforme o aparelho — claro e escuro, 14/12/2026 */
+@media (prefers-color-scheme:dark){
+:root{--creme:#211914;--marrom:#dec3aa;--marrom2:#f4eadf;--verde:#91b8a6;--verde2:#b9d5c7;--lilas:#cbb4cc;--salvia:#c3caa9;--areia:#e2ba8d;--linha:#4c3b31;--card:#2b211b}
+body{background:var(--creme);color:var(--marrom2)}
+header{background:rgba(33,25,20,.92);border-bottom-color:var(--linha)}
+.brand span,.menu a:hover,.hero .sub{color:var(--verde2)}
+.btn,.modo.on,.dia.on,.hora.on{background:#527566;border-color:#527566;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.btn:hover{background:#456556}
+.btn.ghost{background:transparent;color:var(--marrom2);border-color:var(--areia)}
+.hero{background:radial-gradient(640px 340px at 12% 0%,rgba(162,141,162,.20),transparent 65%),radial-gradient(640px 340px at 88% 8%,rgba(167,173,145,.16),transparent 65%),radial-gradient(520px 300px at 50% 110%,rgba(212,163,115,.14),transparent 65%),var(--creme)}
+.hero .logo-completa{background:#F5F2EB;border-radius:30px;padding:24px 22px;box-shadow:0 18px 44px rgba(0,0,0,.24)}
+.hero p,.intro,.card p,.sobre p,.passo p{color:#e4d5c5}
+.hero .valores{color:var(--marrom)}
+.rotulo{color:var(--lilas)}
+.card,.agenda{box-shadow:0 14px 34px rgba(0,0,0,.20)}
+.sobre .foto{background:#F5F2EB;border-color:#5a4638}
+.sobre .foto figcaption{color:#7a6350}
+.fato{background:var(--card);color:var(--marrom2)}
+.agenda-sec{background:linear-gradient(180deg,#291e18,var(--creme));border-block-color:var(--linha)}
+.agenda .dica,.nota,.vazio{color:#d8c5b2}
+select,input,textarea{background:#241b16;color:var(--marrom2);border-color:var(--linha)}
+select:focus,input:focus,textarea:focus{outline-color:rgba(145,184,166,.55);border-color:var(--verde)}
+.modo,.dia,.hora{background:#241b16;color:var(--marrom2);border-color:var(--linha)}
+.modo{color:var(--marrom)}
+.hora{color:var(--verde2);border-color:var(--verde)}
+.dia small{color:var(--lilas)}
+.dia span{color:#d8c5b2}
+.dia:hover:not(:disabled){border-color:var(--verde)}
+.dia:disabled{background:transparent;opacity:.38}
+.resumo{background:#33261e;color:var(--marrom2)}
+footer{background:#17110e!important;color:#f5efe6!important}
+footer .fcartao{background:#F5F2EB}
+}
+
+/* Ajuste fino mobile: topo com respiro e logo sem distorção */
+@media(max-width:760px){
+header .wrap{padding-left:16px;padding-right:16px}
+.nav{gap:10px}
+.brand{gap:8px;min-width:0}
+.brand img{width:44px;height:42px;flex:0 0 auto}
+.brand b{font-size:1.02rem;white-space:nowrap}
+.brand span{font-size:.58rem;letter-spacing:.24em}
+.menu{gap:0;flex:0 0 auto}
+.menu .btn.small{padding:10px 14px;font-size:.92rem;white-space:nowrap}
+}
 </style></head><body>
 <header><div class="wrap nav">
-<a class="brand" href="#"><img data-logo alt="Símbolo Ana Clara Alves"><span style="letter-spacing:0"><b>Ana Clara Alves</b><span>PSICÓLOGA</span></span></a>
+<a class="brand" href="#"><img data-logo width="440" height="411" decoding="async" alt="Símbolo Ana Clara Alves"><span style="letter-spacing:0"><b>Ana Clara Alves</b><span>PSICÓLOGA</span></span></a>
 <nav class="menu"><a href="#sobre">Sobre</a><a href="#ajuda">Como posso ajudar</a><a href="#agenda">Agendar</a><a class="btn small" href="#agenda">Marcar horário</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
-<img class="logo-completa" data-logo-completa alt="Ana Clara Alves — Psicóloga, CRP 13/14314">
+<img class="logo-completa" data-logo-completa width="700" height="512" decoding="async" fetchpriority="high" alt="Ana Clara Alves — Psicóloga, CRP 13/14314">
 <h1 class="sr-only">Ana Clara Alves — Psicóloga Infantojuvenil</h1>
 <p>Um espaço de escuta e acolhimento para crianças, adolescentes e suas famílias crescerem com leveza, confiança e transformação.</p>
 <div class="valores">acolhimento · confiança · leveza · crescimento · transformação</div>
 <div class="acoes"><a class="btn" href="#agenda">Ver horários disponíveis</a><a class="btn ghost" href="https://wa.me/5583988980051" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
 </div></div>
 
-<div class="divisor" aria-hidden="true"><span></span><img data-borboleta alt=""><span></span></div>
+<div class="divisor" aria-hidden="true"><span></span><img data-borboleta width="96" height="157" loading="lazy" decoding="async" alt=""><span></span></div>
 
 <section id="ajuda"><div class="wrap">
 <div class="rotulo">Como posso ajudar</div><h2>Cuidado para cada fase do crescimento</h2>
@@ -130,7 +176,7 @@ footer .fcartao img{width:100%}
 </div></div></section>
 
 <section id="sobre" style="padding-top:10px"><div class="wrap sobre">
-<figure class="foto"><img data-logo alt="Identidade visual Ana Clara Alves"><figcaption>Aqui entra sua foto profissional, Ana Clara — o espaço já está reservado com carinho.</figcaption></figure>
+<figure class="foto"><img data-logo width="440" height="411" loading="lazy" decoding="async" alt="Identidade visual Ana Clara Alves"><figcaption>Aqui entra sua foto profissional, Ana Clara — o espaço já está reservado com carinho.</figcaption></figure>
 <div><div class="rotulo">Sobre mim</div><h2>Prazer, eu sou a Ana Clara</h2>
 <p>Sou psicóloga infantojuvenil e acredito que toda criança e todo adolescente merece ser escutado com respeito, no seu tempo e do seu jeito.</p>
 <p>Meu trabalho une acolhimento e técnica: Terapia Cognitivo-Comportamental, pós-graduação em Neuropsicologia e formação em gerenciamento de crises, sempre em parceria com a família.</p>
@@ -173,12 +219,12 @@ footer .fcartao img{width:100%}
 </div></section>
 
 <footer><div class="wrap">
-<div class="fcartao"><img data-logo-completa alt="Ana Clara Alves — Psicóloga, CRP 13/14314"></div>
+<div class="fcartao"><img data-logo-completa width="700" height="512" loading="lazy" decoding="async" alt="Ana Clara Alves — Psicóloga, CRP 13/14314"></div>
 <p>Psicóloga Infantojuvenil<br>Sousa · Marizópolis · on-line<br><a href="https://instagram.com/anaclaraalves.psi" target="_blank" rel="noopener">@anaclaraalves.psi</a></p>
 <p class="cred">Página criada por <a href="https://alissonlira.com.br/" target="_blank" rel="noopener">Alisson Lira</a></p>
 </div></footer>
 
-<script src="assets/js/logo.js"></script><script>
+<script src="assets/js/logo.js"></script><script src="assets/js/logo-completa.js"></script><script src="assets/js/borboleta.js"></script><script>
 document.querySelectorAll('[data-logo]').forEach(i=>i.src=window.ANA_LOGO);
 document.querySelectorAll('[data-logo-completa]').forEach(i=>i.src=window.ANA_LOGO_COMPLETA);
 document.querySelectorAll('[data-borboleta]').forEach(i=>i.src=window.ANA_BORBOLETA);

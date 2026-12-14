@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <title>Painel da Ana Clara — Agenda e prontuário</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}:root{color-scheme:only light}body{font-family:"DM Sans",system-ui,sans-serif;background:#F5F2EB;color:#5d4636;line-height:1.6;padding:24px 18px}
+*{box-sizing:border-box;margin:0}:root{color-scheme:light dark}body{font-family:"DM Sans",system-ui,sans-serif;background:#F5F2EB;color:#5d4636;line-height:1.6;padding:24px 18px}
 .wrap{max-width:900px;margin:auto}h1{font-family:"Aref Ruqaa Ink",serif;font-weight:400;font-size:2rem;line-height:1.15}
 h2{font-family:"Aref Ruqaa Ink",serif;font-weight:400;font-size:1.5rem;margin-bottom:6px}
 .card{background:#fffdf9;border:1px solid #e4d9cb;border-radius:26px;padding:26px;margin-top:18px;box-shadow:0 14px 34px rgba(140,110,90,.08)}
@@ -37,9 +37,35 @@ input:focus,textarea:focus,select:focus{outline:2px solid rgba(107,143,128,.45);
  #printArea .registro{border-left:2px solid #999;background:#fff;break-inside:avoid}
  #printArea .cab{border-bottom:2px solid #8C6E5A;padding-bottom:12px;margin-bottom:8px}
 }
+
+/* Tema conforme o aparelho — claro e escuro, 14/12/2026 */
+@media (prefers-color-scheme:dark){
+body{background:#211914;color:#f4eadf}
+.card{background:#2b211b;border-color:#4c3b31;box-shadow:0 14px 34px rgba(0,0,0,.20)}
+input,textarea,select{background:#241b16;color:#f4eadf;border-color:#4c3b31}
+input:focus,textarea:focus,select:focus{outline-color:rgba(145,184,166,.55);border-color:#91b8a6}
+.btn{background:#527566;color:#fff}
+.btn:hover{background:#456556}
+.btn.ghost{background:transparent;color:#f4eadf;border-color:#e2ba8d}
+.dia,.paciente{background:#241b16;border-color:#4c3b31;color:#dec3aa}
+.dia.on{background:#527566;border-color:#527566;color:#fff}
+.paciente.on{background:#7d6a86;border-color:#7d6a86;color:#fff}
+.item,.news-item{border-bottom-color:#45352b}
+.tag{background:#31463c;color:#cfe5da}
+.tag.off{background:#4b2d2d;color:#f0caca}
+.tag.livre{background:#4a3823;color:#f0d3a6}
+.muted{color:#d8c5b2}
+.bell{background:#241b16;border-color:#4c3b31;color:#f4eadf}
+.novo{background:#7d6a86;color:#fff}
+.registro{border-left-color:#a7ad91;background:#241b16}
+.registro b{color:#b9d5c7}
+.registro .prox{color:#d9c3da}
+.logo{background:#F5F2EB;border-radius:24px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.20)}
+}
+img{max-width:100%;height:auto}
 </style></head><body><div class="wrap">
 <div id="login" class="card" style="max-width:430px;margin:7vh auto;text-align:center">
-<img class="logo" data-logo alt=""><h1>Seu painel, Ana Clara</h1>
+<img class="logo" data-logo width="440" height="411" decoding="async" alt=""><h1>Seu painel, Ana Clara</h1>
 <p class="muted">Entre para ver sua agenda completa, seus prontuários e ajustar seus horários.</p>
 <label style="text-align:left">Usuário</label><input id="u" autocomplete="username">
 <label style="text-align:left">Senha</label><input id="p" type="password" autocomplete="current-password">
