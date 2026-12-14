@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
 <title>Painel da Ana Clara — Agenda e prontuário</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}body{font-family:"DM Sans",system-ui,sans-serif;background:#F5F2EB;color:#5d4636;line-height:1.6;padding:24px 18px}
+*{box-sizing:border-box;margin:0}:root{color-scheme:only light}body{font-family:"DM Sans",system-ui,sans-serif;background:#F5F2EB;color:#5d4636;line-height:1.6;padding:24px 18px}
 .wrap{max-width:900px;margin:auto}h1{font-family:"Aref Ruqaa Ink",serif;font-weight:400;font-size:2rem;line-height:1.15}
 h2{font-family:"Aref Ruqaa Ink",serif;font-weight:400;font-size:1.5rem;margin-bottom:6px}
 .card{background:#fffdf9;border:1px solid #e4d9cb;border-radius:26px;padding:26px;margin-top:18px;box-shadow:0 14px 34px rgba(140,110,90,.08)}
@@ -21,7 +21,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid rgba(107,143,128,.45);
 .badge{position:absolute;top:-4px;right:-4px;background:#c0564f;color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;min-width:19px;height:19px;display:grid;place-items:center;padding:0 5px}
 #news{display:none}.news-item{padding:14px 0;border-bottom:1px solid #efe6d8}
 .novo{background:#A28DA2;color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;padding:3px 9px;vertical-align:middle}
-.logo{width:120px;margin:0 auto 10px;display:block;mix-blend-mode:multiply}
+.logo{width:128px;margin:0 auto 10px;display:block}
 .pacientes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .paciente{border:1.5px solid #e4d9cb;background:#fff;border-radius:999px;padding:9px 17px;cursor:pointer;font:inherit;font-weight:600;color:#8C6E5A}
 .paciente.on{background:#A28DA2;border-color:#A28DA2;color:#fff}
@@ -30,9 +30,6 @@ input:focus,textarea:focus,select:focus{outline:2px solid rgba(107,143,128,.45);
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 #printArea{display:none}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}}
-@media(prefers-color-scheme:dark){body{background:#241d18;color:#f0e6da}.card{background:#2e251e;border-color:#453729}
- input,textarea,select,.dia,.paciente,.bell,.btn.ghost{background:#241d18;color:#f0e6da;border-color:#57453a}
- .registro{background:#2a211a}.muted{color:#c4b09c}.logo{mix-blend-mode:normal;border-radius:20px}}
 @media print{
  body{background:#fff;color:#333;padding:0}.wrap>*{display:none!important}
  #printArea{display:block!important;font-family:Georgia,serif}

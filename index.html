@@ -1,10 +1,10 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
 <title>Ana Clara Alves — Psicóloga Infantojuvenil</title>
 <meta name="description" content="Psicologia infantojuvenil com acolhimento, leveza e confiança. Atendimento em Sousa, Marizópolis e on-line.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-:root{--creme:#F5F2EB;--marrom:#8C6E5A;--marrom2:#5d4636;--verde:#6B8F80;--verde2:#527566;--lilas:#A28DA2;--salvia:#A7AD91;--areia:#D4A373;--linha:#e4d9cb;--card:#fffdf9}
+:root{color-scheme:only light;--creme:#F5F2EB;--marrom:#8C6E5A;--marrom2:#5d4636;--verde:#6B8F80;--verde2:#527566;--lilas:#A28DA2;--salvia:#A7AD91;--areia:#D4A373;--linha:#e4d9cb;--card:#fffdf9}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{font-family:"DM Sans",system-ui,sans-serif;background:var(--creme);color:var(--marrom2);line-height:1.65;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.serif{font-family:"Aref Ruqaa Ink",Georgia,serif;font-weight:400;line-height:1.2;color:var(--marrom2)}
@@ -13,7 +13,7 @@ a{color:inherit}img{max-width:100%;display:block}
 header{position:sticky;top:0;z-index:20;background:rgba(245,242,235,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:52px;height:46px;object-fit:cover;border-radius:50%}
+.brand img{width:54px;height:50px;object-fit:contain}
 .brand b{font-family:"Aref Ruqaa Ink",serif;font-weight:400;font-size:1.25rem;display:block;line-height:1.05}
 .brand span{font-size:.68rem;letter-spacing:.32em;color:var(--verde2);font-weight:700}
 .menu{display:flex;gap:22px;align-items:center;font-weight:500}
@@ -23,7 +23,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(245,242,235,.92);backdro
 .btn.ghost{background:transparent;color:var(--marrom);border:1.5px solid var(--areia);box-shadow:none}
 .btn.small{padding:10px 20px}
 .hero{position:relative;overflow:hidden;text-align:center;padding:64px 0 58px;background:radial-gradient(640px 340px at 12% 0%,rgba(162,141,162,.20),transparent 65%),radial-gradient(640px 340px at 88% 8%,rgba(167,173,145,.28),transparent 65%),radial-gradient(520px 300px at 50% 110%,rgba(212,163,115,.18),transparent 65%),var(--creme)}
-.hero .simbolo{width:min(300px,68vw);margin:0 auto 6px;mix-blend-mode:multiply;opacity:.96}
+.hero .simbolo{width:min(300px,68vw);margin:0 auto 6px}
 .hero h1{font-size:clamp(2.4rem,6vw,4rem)}
 .hero .sub{letter-spacing:.38em;color:var(--verde2);font-weight:700;font-size:.82rem;margin-top:6px}
 .hero p{max-width:620px;margin:22px auto 0;font-size:1.12rem;color:#6f5747}
@@ -41,7 +41,7 @@ h2{text-align:center;font-size:clamp(1.9rem,4.4vw,2.7rem);margin:10px 0 14px}
 .card p{text-align:center;color:#6f5747;font-size:.98rem}
 .sobre{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .sobre .foto{border-radius:32px;overflow:hidden;border:1px solid var(--linha);background:#efe7da;padding:34px;text-align:center}
-.sobre .foto img{mix-blend-mode:multiply;margin:auto}
+.sobre .foto img{margin:auto;max-width:min(320px,100%)}
 .sobre .foto figcaption{font-size:.82rem;color:#97826f;margin-top:12px}
 .sobre h2{text-align:left}.sobre .rotulo{text-align:left}
 .sobre p{color:#6f5747;margin-bottom:16px}
@@ -79,22 +79,12 @@ select:focus,input:focus,textarea:focus{outline:2px solid rgba(107,143,128,.45);
 .nota{text-align:center;color:#97826f;font-size:.88rem;margin-top:14px}
 .cta{text-align:center}
 footer{background:#4a382b!important;color:#f5efe6!important;padding:52px 0 40px;text-align:center}
-footer .flogo{width:110px;margin:0 auto 14px;border-radius:50%;mix-blend-mode:screen;opacity:.95}
+footer .flogo{width:118px;margin:0 auto 14px}
 footer h3{color:#fff!important;font-size:1.7rem}
 footer p{color:#e9dccb!important;margin-top:6px}
 footer a{color:#e8c9a8!important}
 footer .cred{margin-top:26px;padding-top:20px;border-top:1px solid rgba(245,239,230,.22);font-size:.92rem;color:#e9dccb!important}
 @media(max-width:760px){.menu a:not(.btn){display:none}.sobre{grid-template-columns:1fr}.agenda{padding:26px 20px}section{padding:54px 0}.hero{padding:44px 0 48px}}
-@media(prefers-color-scheme:dark){
- body{background:#241d18;color:#f0e6da}h1,h2,h3,.serif{color:#f5efe6}
- header{background:rgba(36,29,24,.92);border-color:#453729}.brand span{color:var(--salvia)}
- .hero{background:radial-gradient(640px 340px at 12% 0%,rgba(162,141,162,.22),transparent 65%),radial-gradient(640px 340px at 88% 8%,rgba(107,143,128,.22),transparent 65%),#241d18}
- .hero p,.intro,.card p,.sobre p,.passo p{color:#d8c8b8}.hero .simbolo,.sobre .foto img{mix-blend-mode:normal;border-radius:24px}
- .card,.agenda{background:#2e251e;border-color:#453729}.sobre .foto{background:#2e251e;border-color:#453729}
- select,input,textarea,.dia,.modo,.hora{background:#241d18;color:#f0e6da;border-color:#57453a}
- .agenda-sec{background:#2a211a;border-color:#453729}.fato{background:#2e251e;border-color:#453729;color:#e8c9a8}
- .resumo{background:#33291f;color:#f0e6da}label{color:#f5efe6}
-}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="brand" href="#"><img data-logo alt="Símbolo Ana Clara Alves"><span style="letter-spacing:0"><b>Ana Clara Alves</b><span>PSICÓLOGA</span></span></a>

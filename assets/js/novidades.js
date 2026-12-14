@@ -1,5 +1,8 @@
 // Novidades do painel — adicione itens novos no topo da lista, com id único.
 window.NOVIDADES=[
+ {id:'logo-tema-claro-2026-12-14',data:'14/12/2026',titulo:'Sua logo corrigida e página sempre clara',
+  texto:'Corrigimos a imagem da sua logomarca: agora ela está sem fundo de verdade, limpinha sobre qualquer cor. E a página fica sempre no tema claro e delicado da sua identidade, mesmo se o celular estiver no modo escuro — nada quebra nem fica ilegível.',
+  comoUsar:'É só abrir a página normalmente, em qualquer aparelho. Se ainda vir a versão antiga, recarregue a página.'},
  {id:'prontuario-2026-12-14',data:'14/12/2026',titulo:'Prontuário e acompanhamento no seu painel',
   texto:'Agora você registra cada atendimento aqui: data, paciente, anotações da sessão e próximos passos. O histórico fica organizado por paciente, sem empilhar papel, e você pode imprimir quando precisar.',
   comoUsar:'No painel, na parte "Prontuário e acompanhamento", escolha a paciente, escreva o registro da sessão e toque em salvar. Para imprimir, abra o histórico dela e toque em "Imprimir histórico".'},
