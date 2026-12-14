@@ -1,5 +1,8 @@
 // Novidades do painel — adicione itens novos no topo da lista, com id único.
 window.NOVIDADES=[
+ {id:'painel-resumo-status-2026-12-14',data:'14/12/2026',titulo:'Resumo do consultório e status das sessões',
+  texto:'Seu painel agora abre com um resumo: pacientes cadastrados, sessões registradas, atendimentos próximos e sessões realizadas no mês. Cada atendimento pode ser marcado como confirmado, concluído, cancelado ou faltou, e cada registro do prontuário guarda o status da sessão (realizada, falta, cancelada ou remarcada). Também dá para buscar atendimentos, filtrar pacientes por tipo de atendimento e buscar dentro do histórico de cada paciente.',
+  comoUsar:'O resumo fica no topo do painel e se atualiza sozinho. Para mudar o status de um atendimento, use a caixinha ao lado dele na lista; o status da sessão você escolhe ao registrar no prontuário. Tudo continua só aqui no painel, nada aparece na página pública.'},
  {id:'cadastro-pacientes-2026-12-14',data:'14/12/2026',titulo:'Cadastro completo dos seus pacientes',
   texto:'Agora cada paciente tem uma ficha de cadastro própria aqui no painel: nome, data de nascimento (com a idade calculada para você), responsável, WhatsApp, tipo de atendimento e observações iniciais. Todos os registros de atendimento ficam salvos no histórico do respectivo paciente, e você pode buscar pelo nome, abrir a ficha, editar os dados e imprimir a ficha junto com o histórico quando precisar.',
   comoUsar:'Na parte "Pacientes e prontuário", toque em "Cadastrar novo paciente" e preencha a ficha. Depois é só tocar no nome na lista para abrir a ficha e o histórico, ou usar a busca para encontrar rapidinho.'},

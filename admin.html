@@ -47,6 +47,16 @@ input:focus,textarea:focus,select:focus{outline:2px solid rgba(107,143,128,.45);
 .subtitulo{font-family:"Aref Ruqaa Ink",serif;font-weight:400;font-size:1.3rem;margin-top:8px}
 @media(max-width:640px){.ficha .dados{grid-template-columns:1fr}}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.metric{background:#faf7f0;border:1px solid #e9dfd2;border-radius:18px;padding:16px}
+.metric b{display:block;font-family:"Aref Ruqaa Ink",serif;font-weight:400;font-size:2rem;line-height:1.1;color:#527566}
+.metric span{font-weight:700;font-size:.92rem}.metric small{display:block;color:#97826f;margin-top:3px}
+.filtros{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:12px 0}
+.tag.conf{background:#e3e6f3;color:#4a4e7d}.tag.conc{background:#e2ece7;color:#527566}
+.tag.falt{background:#f3e2cf;color:#a9763f}.tag.aguard{background:#f6f1f7;color:#7d6a86}
+.acoes-linha{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select.status{width:auto;padding:8px 10px}
+@media(max-width:640px){.metrics{grid-template-columns:1fr 1fr}.filtros{grid-template-columns:1fr}}
 #printArea{display:none}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}}
 @media print{
@@ -91,6 +101,9 @@ input:focus,textarea:focus,select:focus{outline-color:rgba(145,184,166,.55);bord
 .ficha .obs{background:#2b211b;border-color:#45352b}
 .divisor{border-top-color:#45352b}
 .logo{background:#F5F2EB;border-radius:24px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.20)}
+.metric{background:#241b16;border-color:#4c3b31}.metric b{color:#b9d5c7}.metric small{color:#d8c5b2}
+.tag.conf{background:#33365c;color:#d5d9f5}.tag.conc{background:#31463c;color:#cfe5da}
+.tag.falt{background:#4a3823;color:#f0d3a6}.tag.aguard{background:#332936;color:#e6d5e8}
 }
 img{max-width:100%;height:auto}
 </style></head><body><div class="wrap">
@@ -111,7 +124,16 @@ img{max-width:100%;height:auto}
 
 <div class="card" id="news"><h2>Novidades do seu painel</h2><div id="newsList"></div></div>
 
-<div class="card"><h2>Próximos atendimentos</h2><div id="lista"></div></div>
+<div class="card"><h2>Resumo do seu consultório</h2>
+<p class="muted">Um olhar rápido para seus pacientes, suas sessões e o que vem pela frente. Tudo só aqui no painel.</p>
+<div class="metrics" id="metrics"></div></div>
+
+<div class="card"><h2>Atendimentos</h2>
+<div class="filtros">
+<input id="buscaAtend" type="search" placeholder="Buscar por paciente ou tipo..." autocomplete="off">
+<select id="filtroStatus"><option value="">Todos os status</option><option value="reservado">Aguardando confirmação</option><option value="confirmado">Confirmado</option><option value="concluido">Concluído</option><option value="cancelado">Cancelado</option><option value="faltou">Faltou</option></select>
+<select id="filtroPeriodo"><option value="proximos">Próximos</option><option value="hoje">Só hoje</option><option value="todos">Todos (inclui passados)</option></select>
+</div><div id="lista"></div></div>
 
 <div class="card"><h2>Agenda completa do dia</h2>
 <p class="muted">Todos os horários do dia escolhido — livres e reservados. Só você vê esta tela.</p>
@@ -122,6 +144,8 @@ img{max-width:100%;height:auto}
 
 <label for="buscaPaciente">Buscar paciente</label>
 <input id="buscaPaciente" type="search" placeholder="Digite o nome para encontrar..." autocomplete="off">
+<label for="filtroTipo">Filtrar por tipo de atendimento</label>
+<select id="filtroTipo"><option value="">Todos os tipos</option><option>Psicoterapia infantojuvenil</option><option>Avaliação</option><option>Orientação aos responsáveis</option><option>Atendimento on-line</option><option>Outro</option><option value="__semficha">Sem ficha completa</option></select>
 <div class="pac-lista" id="pacientes"></div>
 <p class="acoes"><button class="btn" id="novoPacienteBtn" type="button">Cadastrar novo paciente</button></p>
 
@@ -159,12 +183,16 @@ img{max-width:100%;height:auto}
 <div><label for="regData">Data da sessão</label><input type="date" id="regData"></div>
 <div><label for="regTipo">Tipo</label><select id="regTipo"><option>Sessão de psicoterapia</option><option>Primeira conversa</option><option>Orientação aos responsáveis</option><option>Atendimento on-line</option><option>Avaliação</option></select></div>
 </div>
+<label for="regStatus">Status da sessão</label>
+<select id="regStatus"><option value="realizada">Realizada</option><option value="falta">Falta</option><option value="cancelada">Cancelada</option><option value="remarcada">Remarcada</option></select>
 <label for="regNotas">Anotações da sessão</label><textarea id="regNotas" rows="4" placeholder="Como foi a sessão, o que foi trabalhado, observações importantes..."></textarea>
 <label for="regProx">Próximos passos</label><textarea id="regProx" rows="2" placeholder="Combinados, tarefas, o que retomar na próxima sessão..."></textarea>
 <p class="acoes">
 <button class="btn" id="salvarRegistro" type="button">Salvar registro no histórico</button>
 <button class="btn ghost" id="imprimir" type="button">Imprimir ficha e histórico</button></p>
 <p class="muted" id="regOk" style="text-align:center"></p>
+<label for="buscaHistorico">Buscar no histórico do paciente</label>
+<input id="buscaHistorico" type="search" placeholder="Palavra, tipo de sessão ou status..." autocomplete="off">
 <div id="historico"></div></div>
 
 <div class="card"><h2>Seus dias e horários</h2>
@@ -192,14 +220,32 @@ const bookings=()=>{try{return JSON.parse(localStorage.getItem('ana_bookings')||
 const pront=()=>{try{return JSON.parse(localStorage.getItem('ana_prontuario')||'{"pacientes":[],"registros":[]}')}catch(e){return{pacientes:[],registros:[]}}};
 const savePront=p=>localStorage.setItem('ana_prontuario',JSON.stringify(p));
 const NOMES=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const STATUS={reservado:['aguardando confirmação','aguard'],confirmado:['confirmado','conf'],concluido:['concluído','conc'],cancelado:['cancelado','off'],faltou:['faltou','falt']};
+const STATUS_SESSAO={realizada:'Realizada',falta:'Falta',cancelada:'Cancelada',remarcada:'Remarcada'};
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function renderDashboard(){
+ const hoje=hojeISO(),mes=hoje.slice(0,7),p=pront();
+ const nomes=nomesPacientes();
+ const proximos=bookings().filter(b=>b.data>=hoje&&b.status!=='cancelado');
+ const doMes=p.registros.filter(r=>(r.data||'').startsWith(mes)&&(!r.status||r.status==='realizada'));
+ metrics.innerHTML=
+  `<div class="metric"><b>${nomes.length}</b><span>Pacientes cadastrados</span><small>${nomes.length?'na sua lista aqui do painel':'cadastre o primeiro aqui embaixo'}</small></div>`+
+  `<div class="metric"><b>${p.registros.length}</b><span>Sessões registradas</span><small>em todos os prontuários</small></div>`+
+  `<div class="metric"><b>${proximos.length}</b><span>Atendimentos próximos</span><small>${proximos.length?'a partir de hoje, sem os cancelados':'agenda livre por enquanto'}</small></div>`+
+  `<div class="metric"><b>${doMes.length}</b><span>Sessões realizadas no mês</span><small>${new Date(hoje+'T12:00:00').toLocaleDateString('pt-BR',{month:'long'})}</small></div>`;
+}
 const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
 let pacienteSel='';
-function show(){const on=sessionStorage.getItem('ana_admin')==='1';
+function show(){const on=localStorage.getItem('ana_admin')==='1'||sessionStorage.getItem('ana_admin')==='1';
  login.style.display=on?'none':'block';panel.style.display=on?'block':'none';
- if(on){renderAll();renderNews();renderPront()}}
-entrar.onclick=()=>{if(u.value.trim()==='anaclara'&&p.value==='demo123'){sessionStorage.setItem('ana_admin','1');show()}
+ if(on){renderAll();renderNews();renderPront();renderDashboard()}}
+entrar.onclick=async()=>{let ok=false;
+ try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p.value));
+ ok=u.value.trim()==='anaclara'&&[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('')==='d3ad9315b7be5dd53b31a273b3b3aba5defe700808305aa16a3062b76658a791'}catch(e){}
+ if(ok){localStorage.setItem('ana_admin','1');show()}
  else erro.textContent='Usuário ou senha não conferem. Tenta de novo.'};
-sair.onclick=()=>{sessionStorage.removeItem('ana_admin');show()};
+sair.onclick=()=>{localStorage.removeItem('ana_admin');sessionStorage.removeItem('ana_admin');show()};
 function renderNews(){
  const lidas=JSON.parse(localStorage.getItem('ana_news_lidas')||'[]');
  const novas=window.NOVIDADES.filter(n=>!lidas.includes(n.id));
@@ -214,17 +260,31 @@ function renderAll(){
  dias.innerHTML=NOMES.map((n,i)=>`<button type="button" class="dia ${c.dias.includes(i)?'on':''}" data-d="${i}">${n}</button>`).join('');
  dias.querySelectorAll('.dia').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
  horarios.value=c.horarios.join('\n');
- const hoje=new Date().toISOString().slice(0,10);
+ const hoje=hojeISO();
  if(!agendaData.value)agendaData.value=hoje;
- const prox=bookings().filter(b=>b.data>=hoje).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
- lista.innerHTML=prox.length?prox.map(b=>`<div class="item"><div><b>${fmt(b.data)} às ${b.hora}</b> — ${b.servico}<br><span class="muted">${b.nome} · ${b.fone}${b.obs?' · '+b.obs:''}</span></div>
- <div style="display:flex;gap:8px;align-items:center"><span class="tag ${b.status==='cancelado'?'off':''}">${b.status==='cancelado'?'cancelado':'reservado'}</span>
- ${b.status!=='cancelado'?`<button class="btn ghost small" data-cancel="${b.id}">Cancelar</button>`:''}</div></div>`).join('')
- :'<p class="muted">Nenhum agendamento por enquanto. Quando alguém reservar na página, aparece aqui.</p>';
- lista.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{
-  if(!confirm('Cancelar este atendimento? O horário volta a ficar livre na página.'))return;
-  const all=bookings(),t=all.find(x=>x.id==b.dataset.cancel);if(t)t.status='cancelado';
-  localStorage.setItem('ana_bookings',JSON.stringify(all));renderAll()});
+ const termo=(buscaAtend.value||'').trim().toLocaleLowerCase('pt-BR');
+ let vis=bookings().filter(b=>{
+  if(filtroPeriodo.value==='proximos'&&b.data<hoje)return false;
+  if(filtroPeriodo.value==='hoje'&&b.data!==hoje)return false;
+  if(filtroStatus.value&&(b.status||'reservado')!==filtroStatus.value)return false;
+  if(termo&&!((b.nome||'')+' '+(b.servico||'')).toLocaleLowerCase('pt-BR').includes(termo))return false;
+  return true}).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+ if(filtroPeriodo.value==='todos')vis.reverse();
+ lista.innerHTML=vis.length?vis.map(b=>{const st=STATUS[b.status]||STATUS.reservado;
+  return `<div class="item"><div><b>${fmt(b.data)} às ${esc(b.hora)}</b> — ${esc(b.servico)}<br><span class="muted">${esc(b.nome)} · ${esc(b.fone)}${b.obs?' · '+esc(b.obs):''}</span></div>
+  <div class="acoes-linha"><span class="tag ${st[1]}">${st[0]}</span>
+  <select class="status" data-status="${b.id}" aria-label="Status do atendimento">
+   <option value="reservado" ${!b.status||b.status==='reservado'?'selected':''}>Aguardando confirmação</option>
+   <option value="confirmado" ${b.status==='confirmado'?'selected':''}>Confirmado</option>
+   <option value="concluido" ${b.status==='concluido'?'selected':''}>Concluído</option>
+   <option value="faltou" ${b.status==='faltou'?'selected':''}>Faltou</option>
+   <option value="cancelado" ${b.status==='cancelado'?'selected':''}>Cancelado</option></select></div></div>`}).join('')
+ :'<p class="muted">'+(bookings().length?'Nenhum atendimento com esse filtro.':'Nenhum agendamento por enquanto. Quando alguém reservar na página, aparece aqui.')+'</p>';
+ lista.querySelectorAll('[data-status]').forEach(sel=>sel.onchange=()=>{
+  if(sel.value==='cancelado'&&!confirm('Cancelar este atendimento? O horário volta a ficar livre na página.')){renderAll();return}
+  const all=bookings(),t=all.find(x=>x.id==sel.dataset.status);
+  if(t)t.status=sel.value;
+  localStorage.setItem('ana_bookings',JSON.stringify(all));renderAll();renderDashboard()});
  renderAgendaDia();
  bloqLista.innerHTML=c.bloqueios.length?c.bloqueios.slice().sort().map(d=>`<div class="item"><span>${fmt(d)}</span><button class="btn ghost small" data-unbloq="${d}">Desbloquear</button></div>`).join('')
  :'<p class="muted">Nenhuma folga bloqueada.</p>';
@@ -238,7 +298,8 @@ function renderAgendaDia(){
  const doDia=bookings().filter(b=>b.data===data&&b.status!=='cancelado');
  agendaDia.innerHTML=c.horarios.map(h=>{
   const b=doDia.find(x=>x.hora===h);
-  return `<div class="item"><span><b>${h}</b>${b?' — '+b.nome+' · '+b.servico:''}</span><span class="tag ${b?'':'livre'}">${b?'reservado':'livre'}</span></div>`}).join('');
+  const st=b?(STATUS[b.status]||STATUS.reservado):null;
+  return `<div class="item"><span><b>${h}</b>${b?' — '+esc(b.nome)+' · '+esc(b.servico):''}</span><span class="tag ${b?st[1]:'livre'}">${b?st[0]:'livre'}</span></div>`}).join('');
 }
 agendaData.onchange=renderAgendaDia;
 salvarCfg.onclick=()=>{const c=cfg();
@@ -248,7 +309,6 @@ salvarCfg.onclick=()=>{const c=cfg();
 bloqAdd.onclick=()=>{if(!bloqData.value)return;const c=cfg();
  if(!c.bloqueios.includes(bloqData.value))c.bloqueios.push(bloqData.value);
  saveCfg(c);renderAll()};
-const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function idadeDe(nasc){
  if(!nasc)return'';
  const n=new Date(nasc+'T12:00:00'),h=new Date();
@@ -278,7 +338,9 @@ function renderPront(){
  if(pacienteSel&&!nomes.includes(pacienteSel))pacienteSel='';
  if(!pacienteSel&&nomes.length)pacienteSel=nomes[0];
  const termo=(buscaPaciente.value||'').trim().toLocaleLowerCase('pt-BR');
- const visiveis=termo?nomes.filter(n=>n.toLocaleLowerCase('pt-BR').includes(termo)):nomes;
+ let visiveis=termo?nomes.filter(n=>n.toLocaleLowerCase('pt-BR').includes(termo)):nomes;
+ if(filtroTipo.value)visiveis=visiveis.filter(n=>{const f=fichaDe(n);
+  return filtroTipo.value==='__semficha'?!f:(f&&f.tipo===filtroTipo.value)});
  pacientes.innerHTML=visiveis.length?visiveis.map(n=>{
   const f=fichaDe(n),q=regsDe(n).length;
   const partes=[];
@@ -288,7 +350,7 @@ function renderPront(){
   return `<button type="button" class="pac-item ${n===pacienteSel?'on':''}" data-n="${esc(n)}">
    <span><b>${esc(n)}</b><span class="sub">${esc(partes.join(' · '))}</span></span>
    <span class="seta" aria-hidden="true">›</span></button>`}).join('')
- :(nomes.length?'<p class="muted" style="text-align:center">Nenhum paciente encontrado com esse nome.</p>'
+ :(nomes.length?'<p class="muted" style="text-align:center">Nenhum paciente encontrado com essa busca/filtro.</p>'
  :'<p class="muted" style="text-align:center">Nenhum paciente cadastrado ainda. Toque em "Cadastrar novo paciente" para começar.</p>');
  pacientes.querySelectorAll('.pac-item').forEach(b=>b.onclick=()=>{
   pacienteSel=b.dataset.n;fecharForm();renderPront();
@@ -296,16 +358,18 @@ function renderPront(){
  regPaciente.innerHTML=nomes.map(n=>`<option ${n===pacienteSel?'selected':''}>${esc(n)}</option>`).join('');
  if(!regData.value)regData.value=new Date().toISOString().slice(0,10);
  renderFicha();
- const regs=pacienteSel?regsDe(pacienteSel):[];
+ let regs=pacienteSel?regsDe(pacienteSel):[];
+ const termoH=(buscaHistorico.value||'').trim().toLocaleLowerCase('pt-BR');
+ if(termoH)regs=regs.filter(r=>((r.tipo||'')+' '+(r.notas||'')+' '+(r.prox||'')+' '+(STATUS_SESSAO[r.status||'realizada']||'')).toLocaleLowerCase('pt-BR').includes(termoH));
  historico.innerHTML=pacienteSel?`<h2 style="margin-top:24px">Histórico de ${esc(pacienteSel)}</h2>`+
-  (regs.length?regs.map(r=>`<div class="registro"><b>${fmt(r.data)}</b> · ${esc(r.tipo)}
+  (regs.length?regs.map(r=>`<div class="registro"><b>${fmt(r.data)}</b> · ${esc(r.tipo)} · <span class="tag ${r.status&&r.status!=='realizada'?'falt':'conc'}">${esc(STATUS_SESSAO[r.status||'realizada']||r.status)}</span>
    <p style="margin-top:6px">${esc(r.notas).replace(/\n/g,'<br>')}</p>
    ${r.prox?`<p class="prox"><b>Próximos passos:</b> ${esc(r.prox).replace(/\n/g,'<br>')}</p>`:''}
    <p class="acoes" style="justify-content:flex-start"><button class="btn ghost small" data-del="${r.id}">Excluir registro</button></p></div>`).join('')
-  :'<p class="muted">Nenhum registro ainda. O primeiro atendimento registrado aparece aqui, atrelado a este paciente.</p>'):'';
+  :'<p class="muted">'+(termoH?'Nenhum registro com essa busca no histórico.':'Nenhum registro ainda. O primeiro atendimento registrado aparece aqui, atrelado a este paciente.')+'</p>'):'';
  historico.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
   if(!confirm('Excluir este registro do prontuário?'))return;
-  const p=pront();p.registros=p.registros.filter(r=>r.id!=b.dataset.del);savePront(p);renderPront()});
+  const p=pront();p.registros=p.registros.filter(r=>r.id!=b.dataset.del);savePront(p);renderPront();renderDashboard()});
 }
 function dado(rotulo,valor){
  return valor?`<div class="dado"><span>${rotulo}</span>${esc(valor)}</div>`:'';
@@ -361,6 +425,9 @@ fNascimento.onchange=atualizaIdade;
 novoPacienteBtn.onclick=()=>abrirForm(null);
 cancelarFicha.onclick=()=>{fecharForm();renderPront()};
 buscaPaciente.oninput=renderPront;
+filtroTipo.onchange=renderPront;
+buscaHistorico.oninput=renderPront;
+buscaAtend.oninput=renderAll;filtroStatus.onchange=renderAll;filtroPeriodo.onchange=renderAll;
 regPaciente.onchange=()=>{pacienteSel=regPaciente.value;fecharForm();renderPront()};
 fichaForm.onsubmit=e=>{
  e.preventDefault();
@@ -391,7 +458,7 @@ fichaForm.onsubmit=e=>{
  if(!p.pacientes.includes(nome))p.pacientes.push(nome);
  p.registros.forEach(r=>{if(r.paciente===nome)r.pacienteId=ficha.id});
  savePront(p);pacienteSel=nome;buscaPaciente.value='';
- fecharForm();renderPront();
+ fecharForm();renderPront();renderDashboard();
  regOk.textContent='Cadastro de '+nome+' salvo. Os registros de atendimento ficam no histórico deste paciente.';
  fichaArea.scrollIntoView({behavior:'smooth',block:'start'});
 };
@@ -400,9 +467,9 @@ salvarRegistro.onclick=()=>{
  if(!paciente){regOk.textContent='Cadastre um paciente primeiro.';return}
  if(!notas){regOk.textContent='Escreva as anotações da sessão para salvar.';return}
  const p=pront(),f=fichasDe(p).find(x=>x.nome===paciente);
- p.registros.push({id:Date.now(),paciente,pacienteId:f?f.id:null,data:regData.value,tipo:regTipo.value,notas,prox:regProx.value.trim()});
+ p.registros.push({id:Date.now(),paciente,pacienteId:f?f.id:null,data:regData.value,tipo:regTipo.value,status:regStatus.value,notas,prox:regProx.value.trim()});
  savePront(p);pacienteSel=paciente;regNotas.value='';regProx.value='';
- regOk.textContent='Registro salvo no histórico de '+paciente+'.';renderPront()};
+ regOk.textContent='Registro salvo no histórico de '+paciente+'.';renderPront();renderDashboard()};
 imprimir.onclick=()=>{
  if(!pacienteSel){regOk.textContent='Escolha um paciente para imprimir a ficha e o histórico.';return}
  const f=fichaDe(pacienteSel),idade=f?idadeDe(f.nascimento):'';
@@ -419,11 +486,11 @@ imprimir.onclick=()=>{
  </div>${f.obs?`<p><b>Observações iniciais:</b> ${esc(f.obs).replace(/\n/g,'<br>')}</p>`:''}`
  :'<p><i>Ficha de cadastro ainda não completada.</i></p>')+
  '<h2>Histórico de atendimentos</h2>'+
- (regs.length?regs.map(r=>`<div class="registro"><b>${fmt(r.data)}</b> · ${esc(r.tipo)}
+ (regs.length?regs.map(r=>`<div class="registro"><b>${fmt(r.data)}</b> · ${esc(r.tipo)} · ${esc(STATUS_SESSAO[r.status||'realizada']||r.status)}
   <p>${esc(r.notas).replace(/\n/g,'<br>')}</p>
   ${r.prox?`<p><b>Próximos passos:</b> ${esc(r.prox).replace(/\n/g,'<br>')}</p>`:''}</div>`).join('')
  :'<p>Nenhum registro ainda.</p>');
  window.print()};
-window.addEventListener('storage',()=>{renderAll();renderPront()});
+window.addEventListener('storage',()=>{renderAll();renderPront();renderDashboard()});
 show();
 </script></body></html>
