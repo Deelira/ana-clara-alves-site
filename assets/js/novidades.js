@@ -1,0 +1,9 @@
+// Novidades do painel — adicione itens novos no topo da lista, com id único.
+window.NOVIDADES=[
+ {id:'prontuario-2026-12-14',data:'14/12/2026',titulo:'Prontuário e acompanhamento no seu painel',
+  texto:'Agora você registra cada atendimento aqui: data, paciente, anotações da sessão e próximos passos. O histórico fica organizado por paciente, sem empilhar papel, e você pode imprimir quando precisar.',
+  comoUsar:'No painel, na parte "Prontuário e acompanhamento", escolha a paciente, escreva o registro da sessão e toque em salvar. Para imprimir, abra o histórico dela e toque em "Imprimir histórico".'},
+ {id:'agenda-2026-12-14',data:'14/12/2026',titulo:'Sua página com agenda de horários livres',
+  texto:'Na sua página, quem procura atendimento vê só os dias e horários que estão livres para marcar. Horário reservado não aparece para ninguém — sua agenda completa fica só aqui no painel.',
+  comoUsar:'Ajuste seus dias, horários e folgas aqui no painel. A página mostra apenas o que estiver livre.'}
+];

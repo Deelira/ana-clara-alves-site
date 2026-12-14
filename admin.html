@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel da Ana Clara — Agenda e prontuário</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:"DM Sans",system-ui,sans-serif;background:#F5F2EB;color:#5d4636;line-height:1.6;padding:24px 18px}
+.wrap{max-width:900px;margin:auto}h1{font-family:"Aref Ruqaa Ink",serif;font-weight:400;font-size:2rem;line-height:1.15}
+h2{font-family:"Aref Ruqaa Ink",serif;font-weight:400;font-size:1.5rem;margin-bottom:6px}
+.card{background:#fffdf9;border:1px solid #e4d9cb;border-radius:26px;padding:26px;margin-top:18px;box-shadow:0 14px 34px rgba(140,110,90,.08)}
+label{font-weight:700;display:block;margin:16px 0 7px}
+input,textarea,select{width:100%;padding:12px 15px;border:1.5px solid #e4d9cb;border-radius:14px;font:inherit;background:#fff;color:#5d4636}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(107,143,128,.45);border-color:#6B8F80}
+.btn{border:0;cursor:pointer;font-weight:700;border-radius:999px;padding:12px 24px;background:#6B8F80;color:#fff;font:inherit;transition:.2s}
+.btn:hover{background:#527566}.btn.ghost{background:#fff;color:#8C6E5A;border:1.5px solid #D4A373}.btn.small{padding:8px 16px;font-size:.9rem}
+.dias{display:flex;flex-wrap:wrap;gap:8px}.dia{border:1.5px solid #e4d9cb;background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font:inherit;font-weight:600;color:#8C6E5A}
+.dia.on{background:#6B8F80;color:#fff;border-color:#6B8F80}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #efe6d8;flex-wrap:wrap}
+.tag{font-size:.78rem;font-weight:800;padding:4px 11px;border-radius:999px;background:#e2ece7;color:#527566}
+.tag.off{background:#f3e2e2;color:#9b4a4a}.tag.livre{background:#f3e2cf;color:#a9763f}
+.muted{color:#97826f;font-size:.93rem}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.bell{position:relative;background:#fff;border:1.5px solid #e4d9cb;border-radius:999px;width:46px;height:46px;font-size:1.1rem;cursor:pointer}
+.badge{position:absolute;top:-4px;right:-4px;background:#c0564f;color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;min-width:19px;height:19px;display:grid;place-items:center;padding:0 5px}
+#news{display:none}.news-item{padding:14px 0;border-bottom:1px solid #efe6d8}
+.novo{background:#A28DA2;color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;padding:3px 9px;vertical-align:middle}
+.logo{width:120px;margin:0 auto 10px;display:block;mix-blend-mode:multiply}
+.pacientes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.paciente{border:1.5px solid #e4d9cb;background:#fff;border-radius:999px;padding:9px 17px;cursor:pointer;font:inherit;font-weight:600;color:#8C6E5A}
+.paciente.on{background:#A28DA2;border-color:#A28DA2;color:#fff}
+.registro{border-left:3px solid #A7AD91;background:#faf7f0;border-radius:0 16px 16px 0;padding:16px 18px;margin:14px 0}
+.registro b{color:#527566}.registro .prox{margin-top:8px;color:#7d6a86}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#printArea{display:none}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){body{background:#241d18;color:#f0e6da}.card{background:#2e251e;border-color:#453729}
+ input,textarea,select,.dia,.paciente,.bell,.btn.ghost{background:#241d18;color:#f0e6da;border-color:#57453a}
+ .registro{background:#2a211a}.muted{color:#c4b09c}.logo{mix-blend-mode:normal;border-radius:20px}}
+@media print{
+ body{background:#fff;color:#333;padding:0}.wrap>*{display:none!important}
+ #printArea{display:block!important;font-family:Georgia,serif}
+ #printArea h1{font-size:1.6rem}#printArea h2{font-size:1.2rem;margin:18px 0 6px}
+ #printArea .registro{border-left:2px solid #999;background:#fff;break-inside:avoid}
+ #printArea .cab{border-bottom:2px solid #8C6E5A;padding-bottom:12px;margin-bottom:8px}
+}
+</style></head><body><div class="wrap">
+<div id="login" class="card" style="max-width:430px;margin:7vh auto;text-align:center">
+<img class="logo" data-logo alt=""><h1>Seu painel, Ana Clara</h1>
+<p class="muted">Entre para ver sua agenda completa, seus prontuários e ajustar seus horários.</p>
+<label style="text-align:left">Usuário</label><input id="u" autocomplete="username">
+<label style="text-align:left">Senha</label><input id="p" type="password" autocomplete="current-password">
+<p style="margin-top:20px"><button class="btn" id="entrar" style="width:100%">Entrar</button></p>
+<p class="muted" id="erro" style="margin-top:10px"></p></div>
+
+<div id="panel" style="display:none">
+<div class="top"><div><h1>Sua agenda e seus pacientes</h1>
+<p class="muted">Na página pública aparecem só os horários livres. Aqui você vê tudo.</p></div>
+<div style="display:flex;gap:10px;align-items:center">
+<button class="bell" id="bell" title="Novidades do seu painel">🔔<span class="badge" id="badge" style="display:none"></span></button>
+<button class="btn ghost small" id="sair">Sair</button></div></div>
+
+<div class="card" id="news"><h2>Novidades do seu painel</h2><div id="newsList"></div></div>
+
+<div class="card"><h2>Próximos atendimentos</h2><div id="lista"></div></div>
+
+<div class="card"><h2>Agenda completa do dia</h2>
+<p class="muted">Todos os horários do dia escolhido — livres e reservados. Só você vê esta tela.</p>
+<label>Dia</label><input type="date" id="agendaData"><div id="agendaDia" style="margin-top:8px"></div></div>
+
+<div class="card"><h2>Prontuário e acompanhamento</h2>
+<p class="muted">Registre cada atendimento e acompanhe o histórico por paciente, sem empilhar papel.</p>
+<label>Pacientes</label><div class="pacientes" id="pacientes"></div>
+<div class="grid2">
+<div><label>Nova paciente / novo paciente</label><input id="novoPaciente" placeholder="Nome"></div>
+<div><label>&nbsp;</label><button class="btn ghost" id="addPaciente" style="width:100%">Adicionar paciente</button></div>
+</div>
+<label>Registrar atendimento de</label><select id="regPaciente"></select>
+<div class="grid2">
+<div><label>Data da sessão</label><input type="date" id="regData"></div>
+<div><label>Tipo</label><select id="regTipo"><option>Sessão de psicoterapia</option><option>Primeira conversa</option><option>Orientação aos responsáveis</option><option>Atendimento on-line</option><option>Avaliação</option></select></div>
+</div>
+<label>Anotações da sessão</label><textarea id="regNotas" rows="4" placeholder="Como foi a sessão, o que foi trabalhado, observações importantes..."></textarea>
+<label>Próximos passos</label><textarea id="regProx" rows="2" placeholder="Combinados, tarefas, o que retomar na próxima sessão..."></textarea>
+<p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn" id="salvarRegistro">Salvar registro</button>
+<button class="btn ghost" id="imprimir">Imprimir histórico</button></p>
+<p class="muted" id="regOk"></p>
+<div id="historico"></div></div>
+
+<div class="card"><h2>Seus dias e horários</h2>
+<label>Dias em que você atende</label><div class="dias" id="dias"></div>
+<label>Horários oferecidos (um por linha, ex.: 08:00)</label><textarea id="horarios" rows="5"></textarea>
+<p style="margin-top:16px"><button class="btn" id="salvarCfg">Salvar dias e horários</button></p>
+<p class="muted" id="cfgOk"></p></div>
+
+<div class="card"><h2>Folgas e bloqueios</h2>
+<label>Bloquear uma data (folga, viagem, compromisso)</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><input type="date" id="bloqData" style="flex:1;min-width:180px">
+<button class="btn" id="bloqAdd">Bloquear data</button></div><div id="bloqLista"></div></div>
+</div>
+<div id="printArea"></div>
+</div>
+<script src="assets/js/logo.js"></script><script src="assets/js/novidades.js"></script><script>
+document.querySelectorAll('[data-logo]').forEach(i=>i.src=window.ANA_LOGO);
+const DEF={dias:[1,2,3,4,5],horarios:['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00'],bloqueios:[]};
+const cfg=()=>{try{return{...DEF,...JSON.parse(localStorage.getItem('ana_config')||'{}')}}catch(e){return{...DEF}}};
+const saveCfg=c=>localStorage.setItem('ana_config',JSON.stringify(c));
+const bookings=()=>{try{return JSON.parse(localStorage.getItem('ana_bookings')||'[]')}catch(e){return[]}};
+const pront=()=>{try{return JSON.parse(localStorage.getItem('ana_prontuario')||'{"pacientes":[],"registros":[]}')}catch(e){return{pacientes:[],registros:[]}}};
+const savePront=p=>localStorage.setItem('ana_prontuario',JSON.stringify(p));
+const NOMES=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
+let pacienteSel='';
+function show(){const on=sessionStorage.getItem('ana_admin')==='1';
+ login.style.display=on?'none':'block';panel.style.display=on?'block':'none';
+ if(on){renderAll();renderNews();renderPront()}}
+entrar.onclick=()=>{if(u.value.trim()==='anaclara'&&p.value==='demo123'){sessionStorage.setItem('ana_admin','1');show()}
+ else erro.textContent='Usuário ou senha não conferem. Tenta de novo.'};
+sair.onclick=()=>{sessionStorage.removeItem('ana_admin');show()};
+function renderNews(){
+ const lidas=JSON.parse(localStorage.getItem('ana_news_lidas')||'[]');
+ const novas=window.NOVIDADES.filter(n=>!lidas.includes(n.id));
+ badge.style.display=novas.length?'grid':'none';badge.textContent=novas.length;
+ newsList.innerHTML=window.NOVIDADES.map(n=>`<div class="news-item"><b>${n.titulo}</b> ${lidas.includes(n.id)?'':'<span class="novo">Novo</span>'} <span class="muted">· ${n.data}</span><p>${n.texto}</p><p class="muted"><b>Como usar:</b> ${n.comoUsar}</p></div>`).join('');
+}
+bell.onclick=()=>{const aberto=news.style.display==='block';
+ news.style.display=aberto?'none':'block';
+ if(!aberto){localStorage.setItem('ana_news_lidas',JSON.stringify(window.NOVIDADES.map(n=>n.id)));renderNews()}};
+function renderAll(){
+ const c=cfg();
+ dias.innerHTML=NOMES.map((n,i)=>`<button type="button" class="dia ${c.dias.includes(i)?'on':''}" data-d="${i}">${n}</button>`).join('');
+ dias.querySelectorAll('.dia').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+ horarios.value=c.horarios.join('\n');
+ const hoje=new Date().toISOString().slice(0,10);
+ if(!agendaData.value)agendaData.value=hoje;
+ const prox=bookings().filter(b=>b.data>=hoje).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+ lista.innerHTML=prox.length?prox.map(b=>`<div class="item"><div><b>${fmt(b.data)} às ${b.hora}</b> — ${b.servico}<br><span class="muted">${b.nome} · ${b.fone}${b.obs?' · '+b.obs:''}</span></div>
+ <div style="display:flex;gap:8px;align-items:center"><span class="tag ${b.status==='cancelado'?'off':''}">${b.status==='cancelado'?'cancelado':'reservado'}</span>
+ ${b.status!=='cancelado'?`<button class="btn ghost small" data-cancel="${b.id}">Cancelar</button>`:''}</div></div>`).join('')
+ :'<p class="muted">Nenhum agendamento por enquanto. Quando alguém reservar na página, aparece aqui.</p>';
+ lista.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{
+  if(!confirm('Cancelar este atendimento? O horário volta a ficar livre na página.'))return;
+  const all=bookings(),t=all.find(x=>x.id==b.dataset.cancel);if(t)t.status='cancelado';
+  localStorage.setItem('ana_bookings',JSON.stringify(all));renderAll()});
+ renderAgendaDia();
+ bloqLista.innerHTML=c.bloqueios.length?c.bloqueios.slice().sort().map(d=>`<div class="item"><span>${fmt(d)}</span><button class="btn ghost small" data-unbloq="${d}">Desbloquear</button></div>`).join('')
+ :'<p class="muted">Nenhuma folga bloqueada.</p>';
+ bloqLista.querySelectorAll('[data-unbloq]').forEach(b=>b.onclick=()=>{const cc=cfg();cc.bloqueios=cc.bloqueios.filter(x=>x!==b.dataset.unbloq);saveCfg(cc);renderAll()});
+}
+function renderAgendaDia(){
+ const c=cfg(),data=agendaData.value;if(!data)return;
+ const d=new Date(data+'T12:00:00');
+ if(!c.dias.includes(d.getDay())||c.bloqueios.includes(data)){
+  agendaDia.innerHTML='<p class="muted">Nesse dia você não atende (folga ou dia sem atendimento).</p>';return}
+ const doDia=bookings().filter(b=>b.data===data&&b.status!=='cancelado');
+ agendaDia.innerHTML=c.horarios.map(h=>{
+  const b=doDia.find(x=>x.hora===h);
+  return `<div class="item"><span><b>${h}</b>${b?' — '+b.nome+' · '+b.servico:''}</span><span class="tag ${b?'':'livre'}">${b?'reservado':'livre'}</span></div>`}).join('');
+}
+agendaData.onchange=renderAgendaDia;
+salvarCfg.onclick=()=>{const c=cfg();
+ c.dias=[...dias.querySelectorAll('.dia.on')].map(b=>+b.dataset.d);
+ c.horarios=horarios.value.split('\n').map(s=>s.trim()).filter(Boolean).sort();
+ saveCfg(c);cfgOk.textContent='Pronto! A página já mostra só os horários livres dessa grade.';renderAll()};
+bloqAdd.onclick=()=>{if(!bloqData.value)return;const c=cfg();
+ if(!c.bloqueios.includes(bloqData.value))c.bloqueios.push(bloqData.value);
+ saveCfg(c);renderAll()};
+function nomesPacientes(){
+ const p=pront(),set=new Set(p.pacientes);
+ bookings().forEach(b=>{if(b.nome)set.add(b.nome)});
+ p.registros.forEach(r=>set.add(r.paciente));
+ return[...set].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+}
+function renderPront(){
+ const nomes=nomesPacientes();
+ if(!pacienteSel&&nomes.length)pacienteSel=nomes[0];
+ pacientes.innerHTML=nomes.length?nomes.map(n=>`<button type="button" class="paciente ${n===pacienteSel?'on':''}" data-n="${n.replace(/"/g,'&quot;')}">${n}</button>`).join('')
+ :'<span class="muted">Nenhum paciente ainda. Adicione o primeiro aqui embaixo.</span>';
+ pacientes.querySelectorAll('.paciente').forEach(b=>b.onclick=()=>{pacienteSel=b.dataset.n;renderPront()});
+ regPaciente.innerHTML=nomes.map(n=>`<option ${n===pacienteSel?'selected':''}>${n}</option>`).join('');
+ if(!regData.value)regData.value=new Date().toISOString().slice(0,10);
+ const regs=pront().registros.filter(r=>r.paciente===pacienteSel)
+  .sort((a,b)=>(b.data+b.id).localeCompare(a.data+a.id));
+ historico.innerHTML=pacienteSel?`<h2 style="margin-top:24px">Histórico de ${pacienteSel}</h2>`+
+  (regs.length?regs.map(r=>`<div class="registro"><b>${fmt(r.data)}</b> · ${r.tipo}
+   <p style="margin-top:6px">${r.notas.replace(/\n/g,'<br>')}</p>
+   ${r.prox?`<p class="prox"><b>Próximos passos:</b> ${r.prox.replace(/\n/g,'<br>')}</p>`:''}
+   <p style="margin-top:10px"><button class="btn ghost small" data-del="${r.id}">Excluir registro</button></p></div>`).join('')
+  :'<p class="muted">Nenhum registro ainda para este paciente.</p>'):'';
+ historico.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+  if(!confirm('Excluir este registro do prontuário?'))return;
+  const p=pront();p.registros=p.registros.filter(r=>r.id!=b.dataset.del);savePront(p);renderPront()});
+}
+addPaciente.onclick=()=>{const nome=novoPaciente.value.trim();if(!nome)return;
+ const p=pront();if(!p.pacientes.includes(nome))p.pacientes.push(nome);
+ savePront(p);pacienteSel=nome;novoPaciente.value='';renderPront()};
+salvarRegistro.onclick=()=>{
+ const paciente=regPaciente.value,notas=regNotas.value.trim();
+ if(!paciente){regOk.textContent='Adicione um paciente primeiro.';return}
+ if(!notas){regOk.textContent='Escreva as anotações da sessão para salvar.';return}
+ const p=pront();
+ p.registros.push({id:Date.now(),paciente,data:regData.value,tipo:regTipo.value,notas,prox:regProx.value.trim()});
+ savePront(p);pacienteSel=paciente;regNotas.value='';regProx.value='';
+ regOk.textContent='Registro salvo no histórico de '+paciente+'.';renderPront()};
+imprimir.onclick=()=>{
+ if(!pacienteSel){regOk.textContent='Escolha um paciente para imprimir o histórico.';return}
+ const regs=pront().registros.filter(r=>r.paciente===pacienteSel)
+  .sort((a,b)=>(a.data+a.id).localeCompare(b.data+b.id));
+ printArea.innerHTML=`<div class="cab"><h1>Ana Clara Alves — Psicóloga Infantojuvenil</h1>
+ <p>CRP 13/14314 · Sousa, Marizópolis e on-line</p>
+ <h2>Prontuário de acompanhamento — ${pacienteSel}</h2>
+ <p>Impresso em ${new Date().toLocaleDateString('pt-BR')}</p></div>`+
+ (regs.length?regs.map(r=>`<div class="registro"><b>${fmt(r.data)}</b> · ${r.tipo}
+  <p>${r.notas.replace(/\n/g,'<br>')}</p>
+  ${r.prox?`<p><b>Próximos passos:</b> ${r.prox.replace(/\n/g,'<br>')}</p>`:''}</div>`).join('')
+ :'<p>Nenhum registro ainda.</p>');
+ window.print()};
+window.addEventListener('storage',()=>{renderAll();renderPront()});
+show();
+</script></body></html>

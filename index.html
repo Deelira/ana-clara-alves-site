@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ana Clara Alves — Psicóloga Infantojuvenil</title>
+<meta name="description" content="Psicologia infantojuvenil com acolhimento, leveza e confiança. Atendimento em Sousa, Marizópolis e on-line.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#F5F2EB;--marrom:#8C6E5A;--marrom2:#5d4636;--verde:#6B8F80;--verde2:#527566;--lilas:#A28DA2;--salvia:#A7AD91;--areia:#D4A373;--linha:#e4d9cb;--card:#fffdf9}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--creme);color:var(--marrom2);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:"Aref Ruqaa Ink",Georgia,serif;font-weight:400;line-height:1.2;color:var(--marrom2)}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1060px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;background:rgba(245,242,235,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:52px;height:46px;object-fit:cover;border-radius:50%}
+.brand b{font-family:"Aref Ruqaa Ink",serif;font-weight:400;font-size:1.25rem;display:block;line-height:1.05}
+.brand span{font-size:.68rem;letter-spacing:.32em;color:var(--verde2);font-weight:700}
+.menu{display:flex;gap:22px;align-items:center;font-weight:500}
+.menu a{text-decoration:none}.menu a:hover{color:var(--verde2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font:inherit;font-weight:700;border-radius:999px;padding:13px 26px;background:var(--verde);color:#fff;transition:.25s;box-shadow:0 10px 24px rgba(107,143,128,.25)}
+.btn:hover{background:var(--verde2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--marrom);border:1.5px solid var(--areia);box-shadow:none}
+.btn.small{padding:10px 20px}
+.hero{position:relative;overflow:hidden;text-align:center;padding:64px 0 58px;background:radial-gradient(640px 340px at 12% 0%,rgba(162,141,162,.20),transparent 65%),radial-gradient(640px 340px at 88% 8%,rgba(167,173,145,.28),transparent 65%),radial-gradient(520px 300px at 50% 110%,rgba(212,163,115,.18),transparent 65%),var(--creme)}
+.hero .simbolo{width:min(300px,68vw);margin:0 auto 6px;mix-blend-mode:multiply;opacity:.96}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem)}
+.hero .sub{letter-spacing:.38em;color:var(--verde2);font-weight:700;font-size:.82rem;margin-top:6px}
+.hero p{max-width:620px;margin:22px auto 0;font-size:1.12rem;color:#6f5747}
+.hero .valores{margin-top:18px;color:var(--marrom);font-family:"Aref Ruqaa Ink",serif;font-size:1.05rem}
+.hero .acoes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+section{padding:70px 0}
+.rotulo{text-align:center;letter-spacing:.32em;font-size:.72rem;font-weight:700;color:var(--lilas);text-transform:uppercase}
+h2{text-align:center;font-size:clamp(1.9rem,4.4vw,2.7rem);margin:10px 0 14px}
+.intro{text-align:center;max-width:660px;margin:0 auto 40px;color:#6f5747}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:26px;padding:30px 26px;box-shadow:0 14px 34px rgba(140,110,90,.08);transition:.25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(140,110,90,.13)}
+.card .ponto{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;font-family:"Aref Ruqaa Ink",serif;font-size:1.2rem}
+.card h3{text-align:center;font-size:1.35rem;margin-bottom:8px}
+.card p{text-align:center;color:#6f5747;font-size:.98rem}
+.sobre{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.sobre .foto{border-radius:32px;overflow:hidden;border:1px solid var(--linha);background:#efe7da;padding:34px;text-align:center}
+.sobre .foto img{mix-blend-mode:multiply;margin:auto}
+.sobre .foto figcaption{font-size:.82rem;color:#97826f;margin-top:12px}
+.sobre h2{text-align:left}.sobre .rotulo{text-align:left}
+.sobre p{color:#6f5747;margin-bottom:16px}
+.fatos{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fato{border:1.5px solid var(--linha);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.9rem;color:var(--marrom)}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;text-align:center}
+.passo .num{font-family:"Aref Ruqaa Ink",serif;font-size:2rem;color:var(--areia)}
+.passo h3{font-size:1.3rem;margin:6px 0}.passo p{color:#6f5747}
+.agenda-sec{background:linear-gradient(180deg,#efe8dc,var(--creme));border-block:1px solid var(--linha)}
+.agenda{background:var(--card);border:1px solid var(--linha);border-radius:32px;padding:34px;box-shadow:0 18px 44px rgba(140,110,90,.10);max-width:820px;margin:auto}
+.agenda h3{font-size:1.45rem;text-align:center}
+.agenda .dica{text-align:center;color:#97826f;font-size:.93rem;margin:6px 0 24px}
+label{font-weight:700;display:block;margin:20px 0 8px;color:var(--marrom2)}
+select,input,textarea{width:100%;padding:13px 16px;border:1.5px solid var(--linha);border-radius:16px;font:inherit;background:#fff;color:var(--marrom2)}
+select:focus,input:focus,textarea:focus{outline:2px solid rgba(107,143,128,.45);border-color:var(--verde)}
+.modos{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.modo{border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:10px 20px;cursor:pointer;font:inherit;font-weight:600;color:var(--marrom);transition:.2s}
+.modo.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.dias{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px}
+.dia{border:1.5px solid var(--linha);background:#fff;border-radius:18px;padding:12px 4px;cursor:pointer;font:inherit;text-align:center;transition:.2s;color:var(--marrom2)}
+.dia small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lilas);font-weight:700}
+.dia b{font-size:1.25rem;font-family:"Aref Ruqaa Ink",serif;font-weight:400}
+.dia span{display:block;font-size:.75rem;color:#97826f}
+.dia:hover:not(:disabled){border-color:var(--verde);transform:translateY(-2px)}
+.dia.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.dia.on small,.dia.on span{color:#e8f0ec}
+.dia:disabled{opacity:.32;cursor:not-allowed;background:transparent}
+.horas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:48px;align-items:center}
+.hora{border:1.5px solid var(--verde);background:#fff;color:var(--verde2);border-radius:999px;padding:10px 22px;cursor:pointer;font:inherit;font-weight:700;transition:.2s}
+.hora:hover{transform:translateY(-1px)}
+.hora.on{background:var(--verde);color:#fff}
+.vazio{color:#97826f;text-align:center}
+.resumo{display:none;background:#f3efe4;border:1px dashed var(--areia);border-radius:18px;padding:16px 20px;text-align:center;margin-top:24px;color:var(--marrom2)}
+.agenda .btn{width:100%;margin-top:26px;padding:16px}
+.nota{text-align:center;color:#97826f;font-size:.88rem;margin-top:14px}
+.cta{text-align:center}
+footer{background:#4a382b!important;color:#f5efe6!important;padding:52px 0 40px;text-align:center}
+footer .flogo{width:110px;margin:0 auto 14px;border-radius:50%;mix-blend-mode:screen;opacity:.95}
+footer h3{color:#fff!important;font-size:1.7rem}
+footer p{color:#e9dccb!important;margin-top:6px}
+footer a{color:#e8c9a8!important}
+footer .cred{margin-top:26px;padding-top:20px;border-top:1px solid rgba(245,239,230,.22);font-size:.92rem;color:#e9dccb!important}
+@media(max-width:760px){.menu a:not(.btn){display:none}.sobre{grid-template-columns:1fr}.agenda{padding:26px 20px}section{padding:54px 0}.hero{padding:44px 0 48px}}
+@media(prefers-color-scheme:dark){
+ body{background:#241d18;color:#f0e6da}h1,h2,h3,.serif{color:#f5efe6}
+ header{background:rgba(36,29,24,.92);border-color:#453729}.brand span{color:var(--salvia)}
+ .hero{background:radial-gradient(640px 340px at 12% 0%,rgba(162,141,162,.22),transparent 65%),radial-gradient(640px 340px at 88% 8%,rgba(107,143,128,.22),transparent 65%),#241d18}
+ .hero p,.intro,.card p,.sobre p,.passo p{color:#d8c8b8}.hero .simbolo,.sobre .foto img{mix-blend-mode:normal;border-radius:24px}
+ .card,.agenda{background:#2e251e;border-color:#453729}.sobre .foto{background:#2e251e;border-color:#453729}
+ select,input,textarea,.dia,.modo,.hora{background:#241d18;color:#f0e6da;border-color:#57453a}
+ .agenda-sec{background:#2a211a;border-color:#453729}.fato{background:#2e251e;border-color:#453729;color:#e8c9a8}
+ .resumo{background:#33291f;color:#f0e6da}label{color:#f5efe6}
+}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><img data-logo alt="Símbolo Ana Clara Alves"><span style="letter-spacing:0"><b>Ana Clara Alves</b><span>PSICÓLOGA</span></span></a>
+<nav class="menu"><a href="#sobre">Sobre</a><a href="#ajuda">Como posso ajudar</a><a href="#agenda">Agendar</a><a class="btn small" href="#agenda">Marcar horário</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<img class="simbolo" data-logo alt="Árvore e borboleta — símbolo da Ana Clara Alves">
+<h1>Ana Clara Alves</h1><div class="sub">PSICÓLOGA INFANTOJUVENIL</div>
+<p>Um espaço de escuta e acolhimento para crianças, adolescentes e suas famílias crescerem com leveza, confiança e transformação.</p>
+<div class="valores">acolhimento · confiança · leveza · crescimento · transformação</div>
+<div class="acoes"><a class="btn" href="#agenda">Ver horários disponíveis</a><a class="btn ghost" href="https://wa.me/5583988980051" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+</div></div>
+
+<section id="ajuda"><div class="wrap">
+<div class="rotulo">Como posso ajudar</div><h2>Cuidado para cada fase do crescimento</h2>
+<p class="intro">Atendo crianças e adolescentes unindo escuta sensível, técnica e parceria com a família — no ritmo de cada um, sem pressa e sem julgamentos.</p>
+<div class="grid">
+<div class="card"><div class="ponto" style="background:#f3e2cf;color:#a9763f">1</div><h3>Crianças e adolescentes</h3><p>Psicoterapia infantojuvenil para compreender emoções, comportamentos e os desafios de cada etapa do desenvolvimento.</p></div>
+<div class="card"><div class="ponto" style="background:#e9e2ee;color:#7d6a86">2</div><h3>Terapia Cognitivo-Comportamental</h3><p>A TCC como caminho prático e acolhedor para construir novas formas de pensar, sentir e agir no dia a dia.</p></div>
+<div class="card"><div class="ponto" style="background:#e2ece7;color:#527566">3</div><h3>Neuropsicologia</h3><p>Pós-graduação em Neuropsicologia: um olhar atento para aprendizagem, atenção e desenvolvimento.</p></div>
+<div class="card"><div class="ponto" style="background:#e9ecdf;color:#6d7355">4</div><h3>Gerenciamento de crises</h3><p>Formação em PCM – Gerenciamento de Crises, para conduzir momentos difíceis com segurança e cuidado.</p></div>
+</div></div></section>
+
+<section id="sobre" style="padding-top:10px"><div class="wrap sobre">
+<figure class="foto"><img data-logo alt="Identidade visual Ana Clara Alves"><figcaption>Aqui entra sua foto profissional, Ana Clara — o espaço já está reservado com carinho.</figcaption></figure>
+<div><div class="rotulo">Sobre mim</div><h2>Prazer, eu sou a Ana Clara</h2>
+<p>Sou psicóloga infantojuvenil e acredito que toda criança e todo adolescente merece ser escutado com respeito, no seu tempo e do seu jeito.</p>
+<p>Meu trabalho une acolhimento e técnica: Terapia Cognitivo-Comportamental, pós-graduação em Neuropsicologia e formação em gerenciamento de crises, sempre em parceria com a família.</p>
+<p>Atendo em Sousa, em Marizópolis e também on-line — para que o cuidado caiba na rotina de vocês.</p>
+<div class="fatos"><span class="fato">CRP 13/14314</span><span class="fato">Sousa · Marizópolis · on-line</span><span class="fato">@anaclaraalves.psi</span></div>
+</div></div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="rotulo">Como funciona</div><h2>Começar é simples</h2>
+<div class="passos">
+<div class="passo"><div class="num">01</div><h3>Você escolhe o horário</h3><p>Aqui na página você vê só os dias e horários que estão livres para marcar.</p></div>
+<div class="passo"><div class="num">02</div><h3>Confirma no WhatsApp</h3><p>A reserva chega direto no meu WhatsApp e a gente combina os detalhes.</p></div>
+<div class="passo"><div class="num">03</div><h3>A gente se encontra</h3><p>Presencial em Sousa ou Marizópolis, ou on-line, do conforto da sua casa.</p></div>
+</div></div></section>
+
+<section class="agenda-sec" id="agenda"><div class="wrap">
+<div class="rotulo">Agendamento</div><h2>Escolha um horário livre</h2>
+<p class="intro">Aqui aparecem apenas os dias e horários disponíveis. Escolha o que funciona melhor para vocês.</p>
+<div class="agenda">
+<h3>Marcar atendimento</h3><p class="dica">Horário reservado sai da lista na hora — sem conflito.</p>
+<label>Tipo de atendimento</label>
+<select id="servico"><option>Primeira conversa</option><option>Sessão de acompanhamento</option><option>Atendimento on-line</option></select>
+<label style="text-align:center">Onde prefere?</label>
+<div class="modos" id="modos"><button type="button" class="modo on" data-m="Sousa">Sousa</button><button type="button" class="modo" data-m="Marizópolis">Marizópolis</button><button type="button" class="modo" data-m="On-line">On-line</button></div>
+<label>Dia disponível</label><div class="dias" id="dias"></div>
+<label style="text-align:center">Horários livres</label><div class="horas" id="horas"><span class="vazio">Escolha um dia para ver os horários livres.</span></div>
+<label>Seu nome (responsável)</label><input id="nome" placeholder="Como posso te chamar?" autocomplete="name">
+<label>Seu WhatsApp</label><input id="fone" placeholder="(83) 9 0000-0000" autocomplete="tel">
+<label>Quer me contar algo antes? <span style="font-weight:400;color:#97826f">(opcional)</span></label>
+<textarea id="obs" rows="3" placeholder="Idade da criança/adolescente, o que você procura..."></textarea>
+<div class="resumo" id="resumo"></div>
+<button class="btn" id="confirmar">Confirmar e enviar no WhatsApp</button>
+<p class="nota" id="msg">Ao confirmar, o horário fica reservado e a mensagem chega no meu WhatsApp.</p>
+</div></div></section>
+
+<section class="cta"><div class="wrap">
+<div class="rotulo">Vamos conversar?</div><h2>Dar o primeiro passo já é cuidado</h2>
+<p class="intro">Se ficou alguma dúvida, me chama no WhatsApp. Vai ser um prazer escutar vocês.</p>
+<a class="btn" href="https://wa.me/5583988980051" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+</div></section>
+
+<footer><div class="wrap">
+<img class="flogo" data-logo alt="">
+<h3>Ana Clara Alves</h3>
+<p>Psicóloga Infantojuvenil · CRP 13/14314<br>Sousa · Marizópolis · on-line<br><a href="https://instagram.com/anaclaraalves.psi" target="_blank" rel="noopener">@anaclaraalves.psi</a></p>
+<p class="cred">Página criada por <a href="https://alissonlira.com.br/" target="_blank" rel="noopener">Alisson Lira</a></p>
+</div></footer>
+
+<script src="assets/js/logo.js"></script><script>
+document.querySelectorAll('[data-logo]').forEach(i=>i.src=window.ANA_LOGO);
+const DEF={dias:[1,2,3,4,5],horarios:['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00'],bloqueios:[]};
+const cfg=()=>{try{return{...DEF,...JSON.parse(localStorage.getItem('ana_config')||'{}')}}catch(e){return{...DEF}}};
+const bookings=()=>{try{return JSON.parse(localStorage.getItem('ana_bookings')||'[]')}catch(e){return[]}};
+let selData='',selHora='',selModo='Sousa';
+const iso=d=>d.toISOString().slice(0,10);
+function livres(data){
+ const c=cfg(),d=new Date(data+'T12:00:00'),agora=new Date();
+ if(!c.dias.includes(d.getDay())||c.bloqueios.includes(data))return[];
+ const ocupados=new Set(bookings().filter(b=>b.data===data&&b.status!=='cancelado').map(b=>b.hora));
+ return c.horarios.filter(h=>!ocupados.has(h)&&new Date(data+'T'+h+':00')>agora);
+}
+function renderDias(){
+ const box=document.getElementById('dias');box.innerHTML='';
+ for(let i=0;i<21;i++){
+  const d=new Date();d.setDate(d.getDate()+i);const data=iso(d),lv=livres(data);
+  const b=document.createElement('button');b.type='button';b.className='dia'+(data===selData?' on':'');
+  b.innerHTML=`<small>${d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</small><b>${d.getDate()}</b><span>${d.toLocaleDateString('pt-BR',{month:'short'}).replace('.','')}</span>`;
+  if(!lv.length){b.disabled=true;b.title='Sem horários livres';}
+  else b.onclick=()=>{selData=data;selHora='';renderDias();renderHoras();resumo()};
+  box.appendChild(b);
+ }
+}
+function renderHoras(){
+ const box=document.getElementById('horas');
+ if(!selData){box.innerHTML='<span class="vazio">Escolha um dia para ver os horários livres.</span>';return}
+ const lv=livres(selData);
+ box.innerHTML=lv.length?'':'<span class="vazio">Esse dia acabou de lotar. Escolha outro dia, por favor.</span>';
+ lv.forEach(h=>{const b=document.createElement('button');b.type='button';b.className='hora'+(h===selHora?' on':'');b.textContent=h;
+  b.onclick=()=>{selHora=h;renderHoras();resumo()};box.appendChild(b)});
+}
+function resumo(){
+ const r=document.getElementById('resumo');
+ if(selData&&selHora){r.style.display='block';
+  r.innerHTML=`Você escolheu <b>${new Date(selData+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}</b> às <b>${selHora}</b> · ${selModo} · ${document.getElementById('servico').value}`;
+ }else r.style.display='none';
+}
+document.getElementById('modos').querySelectorAll('.modo').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.modo').forEach(x=>x.classList.remove('on'));b.classList.add('on');selModo=b.dataset.m;resumo()});
+document.getElementById('servico').onchange=resumo;
+document.getElementById('confirmar').onclick=()=>{
+ const nome=document.getElementById('nome').value.trim(),fone=document.getElementById('fone').value.trim(),obs=document.getElementById('obs').value.trim();
+ const msg=document.getElementById('msg');
+ if(!selData||!selHora){msg.textContent='Escolha um dia e um horário livre para continuar.';return}
+ if(!nome||!fone){msg.textContent='Me conta seu nome e WhatsApp para eu confirmar com você.';return}
+ if(!livres(selData).includes(selHora)){msg.textContent='Esse horário acabou de ser reservado. Escolha outro, por favor.';selHora='';renderDias();renderHoras();resumo();return}
+ const servico=document.getElementById('servico').value;
+ const all=bookings();all.push({id:Date.now(),data:selData,hora:selHora,servico:servico+' · '+selModo,nome,fone,obs,status:'reservado'});
+ localStorage.setItem('ana_bookings',JSON.stringify(all));
+ const dataFmt=new Date(selData+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+ const texto=`Olá, Ana Clara! Sou ${nome}. Acabei de reservar um horário na sua página: ${servico} (${selModo}), ${dataFmt} às ${selHora}.${obs?' '+obs:''} Meu WhatsApp é ${fone}. Pode confirmar, por favor?`;
+ msg.textContent='Horário reservado! Abrindo seu WhatsApp para confirmar...';
+ renderDias();renderHoras();
+ window.open('https://wa.me/5583988980051?text='+encodeURIComponent(texto),'_blank');
+};
+window.addEventListener('storage',()=>{renderDias();if(selData)renderHoras()});
+renderDias();
+</script></body></html>
