@@ -93,6 +93,16 @@ footer .cred{margin-top:26px;padding-top:20px;border-top:1px solid rgba(245,239,
 .hero .btn{min-width:min(320px,86vw)}
 .dia small{color:#7d6a84}.dia span{color:#7a6350}
 .dia.on small,.dia.on span{color:#fff}
+
+/* Logo original enviada pela Ana Clara — 14/12/2026 */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .logo-completa{width:min(540px,94vw);margin:0 auto}
+.divisor{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 22px 0}
+.divisor span{height:1px;width:min(150px,28vw);background:linear-gradient(90deg,transparent,var(--areia))}
+.divisor span:last-child{background:linear-gradient(90deg,var(--areia),transparent)}
+.divisor img{width:30px;opacity:.9}
+footer .fcartao{background:#F5F2EB;border-radius:26px;padding:22px 26px 18px;width:min(430px,94vw);margin:0 auto 20px;box-shadow:0 16px 36px rgba(0,0,0,.18)}
+footer .fcartao img{width:100%}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="brand" href="#"><img data-logo alt="Símbolo Ana Clara Alves"><span style="letter-spacing:0"><b>Ana Clara Alves</b><span>PSICÓLOGA</span></span></a>
@@ -100,12 +110,14 @@ footer .cred{margin-top:26px;padding-top:20px;border-top:1px solid rgba(245,239,
 </div></header>
 
 <div class="hero"><div class="wrap">
-<img class="simbolo" data-logo alt="Árvore e borboleta — símbolo da Ana Clara Alves">
-<h1>Ana Clara Alves</h1><div class="sub">PSICÓLOGA INFANTOJUVENIL</div>
+<img class="logo-completa" data-logo-completa alt="Ana Clara Alves — Psicóloga, CRP 13/14314">
+<h1 class="sr-only">Ana Clara Alves — Psicóloga Infantojuvenil</h1>
 <p>Um espaço de escuta e acolhimento para crianças, adolescentes e suas famílias crescerem com leveza, confiança e transformação.</p>
 <div class="valores">acolhimento · confiança · leveza · crescimento · transformação</div>
 <div class="acoes"><a class="btn" href="#agenda">Ver horários disponíveis</a><a class="btn ghost" href="https://wa.me/5583988980051" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
 </div></div>
+
+<div class="divisor" aria-hidden="true"><span></span><img data-borboleta alt=""><span></span></div>
 
 <section id="ajuda"><div class="wrap">
 <div class="rotulo">Como posso ajudar</div><h2>Cuidado para cada fase do crescimento</h2>
@@ -161,14 +173,16 @@ footer .cred{margin-top:26px;padding-top:20px;border-top:1px solid rgba(245,239,
 </div></section>
 
 <footer><div class="wrap">
-<img class="flogo" data-logo alt="">
-<h3>Ana Clara Alves</h3>
-<p>Psicóloga Infantojuvenil · CRP 13/14314<br>Sousa · Marizópolis · on-line<br><a href="https://instagram.com/anaclaraalves.psi" target="_blank" rel="noopener">@anaclaraalves.psi</a></p>
+<div class="fcartao"><img data-logo-completa alt="Ana Clara Alves — Psicóloga, CRP 13/14314"></div>
+<p>Psicóloga Infantojuvenil<br>Sousa · Marizópolis · on-line<br><a href="https://instagram.com/anaclaraalves.psi" target="_blank" rel="noopener">@anaclaraalves.psi</a></p>
 <p class="cred">Página criada por <a href="https://alissonlira.com.br/" target="_blank" rel="noopener">Alisson Lira</a></p>
 </div></footer>
 
 <script src="assets/js/logo.js"></script><script>
 document.querySelectorAll('[data-logo]').forEach(i=>i.src=window.ANA_LOGO);
+document.querySelectorAll('[data-logo-completa]').forEach(i=>i.src=window.ANA_LOGO_COMPLETA);
+document.querySelectorAll('[data-borboleta]').forEach(i=>i.src=window.ANA_BORBOLETA);
+const fav=document.createElement('link');fav.rel='icon';fav.type='image/png';fav.href=window.ANA_BORBOLETA;document.head.appendChild(fav);
 const DEF={dias:[1,2,3,4,5],horarios:['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00'],bloqueios:[]};
 const cfg=()=>{try{return{...DEF,...JSON.parse(localStorage.getItem('ana_config')||'{}')}}catch(e){return{...DEF}}};
 const bookings=()=>{try{return JSON.parse(localStorage.getItem('ana_bookings')||'[]')}catch(e){return[]}};

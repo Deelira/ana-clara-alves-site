@@ -96,6 +96,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid rgba(107,143,128,.45);
 </div>
 <script src="assets/js/logo.js"></script><script src="assets/js/novidades.js"></script><script>
 document.querySelectorAll('[data-logo]').forEach(i=>i.src=window.ANA_LOGO);
+document.querySelectorAll('[data-logo-completa]').forEach(i=>i.src=window.ANA_LOGO_COMPLETA);
+document.querySelectorAll('[data-borboleta]').forEach(i=>i.src=window.ANA_BORBOLETA);
+const fav=document.createElement('link');fav.rel='icon';fav.type='image/png';fav.href=window.ANA_BORBOLETA;document.head.appendChild(fav);
 const DEF={dias:[1,2,3,4,5],horarios:['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00'],bloqueios:[]};
 const cfg=()=>{try{return{...DEF,...JSON.parse(localStorage.getItem('ana_config')||'{}')}}catch(e){return{...DEF}}};
 const saveCfg=c=>localStorage.setItem('ana_config',JSON.stringify(c));
