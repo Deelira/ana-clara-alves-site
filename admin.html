@@ -27,6 +27,25 @@ input:focus,textarea:focus,select:focus{outline:2px solid rgba(107,143,128,.45);
 .paciente.on{background:#A28DA2;border-color:#A28DA2;color:#fff}
 .registro{border-left:3px solid #A7AD91;background:#faf7f0;border-radius:0 16px 16px 0;padding:16px 18px;margin:14px 0}
 .registro b{color:#527566}.registro .prox{margin-top:8px;color:#7d6a86}
+
+.acoes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.busca{position:relative}
+.pac-lista{display:grid;gap:10px;margin:12px 0}
+.pac-item{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;
+ border:1.5px solid #e4d9cb;background:#fff;border-radius:18px;padding:14px 18px;cursor:pointer;font:inherit;color:#5d4636;transition:.2s}
+.pac-item:hover{border-color:#D4A373}
+.pac-item.on{border-color:#A28DA2;background:#f6f1f7;box-shadow:0 8px 20px rgba(162,141,162,.16)}
+.pac-item b{font-size:1.02rem}.pac-item .sub{display:block;color:#97826f;font-size:.88rem;margin-top:2px}
+.pac-item .seta{color:#A28DA2;font-weight:800;font-size:1.1rem;flex:none}
+.ficha{border:1.5px solid #e9dfd2;background:#faf7f0;border-radius:20px;padding:20px;margin-top:16px}
+.ficha h3{font-family:"Aref Ruqaa Ink",serif;font-weight:400;font-size:1.45rem;line-height:1.2}
+.ficha .dados{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:14px}
+.ficha .dado span{display:block;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#a9763f}
+.ficha .dado{font-size:.98rem;overflow-wrap:anywhere}
+.ficha .obs{margin-top:14px;background:#fff;border:1px solid #efe6d8;border-radius:14px;padding:13px 16px}
+.divisor{border:0;border-top:1px solid #efe6d8;margin:26px 0 4px}
+.subtitulo{font-family:"Aref Ruqaa Ink",serif;font-weight:400;font-size:1.3rem;margin-top:8px}
+@media(max-width:640px){.ficha .dados{grid-template-columns:1fr}}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 #printArea{display:none}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}}
@@ -36,6 +55,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid rgba(107,143,128,.45);
  #printArea h1{font-size:1.6rem}#printArea h2{font-size:1.2rem;margin:18px 0 6px}
  #printArea .registro{border-left:2px solid #999;background:#fff;break-inside:avoid}
  #printArea .cab{border-bottom:2px solid #8C6E5A;padding-bottom:12px;margin-bottom:8px}
+ #printArea .dados{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin:12px 0}
+ #printArea .dado span{display:block;font-size:.75rem;font-weight:bold;text-transform:uppercase;color:#8C6E5A}
 }
 
 /* Tema conforme o aparelho — claro e escuro, 14/12/2026 */
@@ -60,6 +81,15 @@ input:focus,textarea:focus,select:focus{outline-color:rgba(145,184,166,.55);bord
 .registro{border-left-color:#a7ad91;background:#241b16}
 .registro b{color:#b9d5c7}
 .registro .prox{color:#d9c3da}
+
+.pac-item{background:#241b16;border-color:#4c3b31;color:#f4eadf}
+.pac-item:hover{border-color:#e2ba8d}
+.pac-item.on{border-color:#a28da2;background:#332936;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.pac-item .sub{color:#d8c5b2}.pac-item .seta{color:#d9c3da}
+.ficha{background:#241b16;border-color:#4c3b31}
+.ficha .dado span{color:#e2ba8d}
+.ficha .obs{background:#2b211b;border-color:#45352b}
+.divisor{border-top-color:#45352b}
 .logo{background:#F5F2EB;border-radius:24px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.20)}
 }
 img{max-width:100%;height:auto}
@@ -87,24 +117,54 @@ img{max-width:100%;height:auto}
 <p class="muted">Todos os horários do dia escolhido — livres e reservados. Só você vê esta tela.</p>
 <label>Dia</label><input type="date" id="agendaData"><div id="agendaDia" style="margin-top:8px"></div></div>
 
-<div class="card"><h2>Prontuário e acompanhamento</h2>
-<p class="muted">Registre cada atendimento e acompanhe o histórico por paciente, sem empilhar papel.</p>
-<label>Pacientes</label><div class="pacientes" id="pacientes"></div>
+<div class="card"><h2>Pacientes e prontuário</h2>
+<p class="muted">Cada paciente tem sua ficha de cadastro e todos os registros de atendimento ficam salvos no histórico dela ou dele — sem empilhar papel.</p>
+
+<label for="buscaPaciente">Buscar paciente</label>
+<input id="buscaPaciente" type="search" placeholder="Digite o nome para encontrar..." autocomplete="off">
+<div class="pac-lista" id="pacientes"></div>
+<p class="acoes"><button class="btn" id="novoPacienteBtn" type="button">Cadastrar novo paciente</button></p>
+
+<div id="fichaArea"></div>
+
+<form id="fichaForm" style="display:none" autocomplete="off">
+<hr class="divisor">
+<h3 class="subtitulo" id="fichaFormTitulo">Cadastro do paciente</h3>
+<label for="fNome">Nome completo *</label>
+<input id="fNome" placeholder="Nome da criança, do adolescente ou do paciente">
 <div class="grid2">
-<div><label>Nova paciente / novo paciente</label><input id="novoPaciente" placeholder="Nome"></div>
-<div><label>&nbsp;</label><button class="btn ghost" id="addPaciente" style="width:100%">Adicionar paciente</button></div>
+<div><label for="fNascimento">Data de nascimento</label><input type="date" id="fNascimento">
+<p class="muted" id="fIdade" style="margin-top:6px"></p></div>
+<div><label for="fTipo">Tipo de atendimento</label>
+<select id="fTipo"><option>Psicoterapia infantojuvenil</option><option>Avaliação</option><option>Orientação aos responsáveis</option><option>Atendimento on-line</option><option>Outro</option></select></div>
 </div>
-<label>Registrar atendimento de</label><select id="regPaciente"></select>
 <div class="grid2">
-<div><label>Data da sessão</label><input type="date" id="regData"></div>
-<div><label>Tipo</label><select id="regTipo"><option>Sessão de psicoterapia</option><option>Primeira conversa</option><option>Orientação aos responsáveis</option><option>Atendimento on-line</option><option>Avaliação</option></select></div>
+<div><label for="fResponsavel">Responsável (quando criança/adolescente)</label>
+<input id="fResponsavel" placeholder="Nome da mãe, do pai ou responsável"></div>
+<div><label for="fWhatsapp">WhatsApp de contato</label>
+<input id="fWhatsapp" type="tel" inputmode="tel" placeholder="(83) 9 9999-9999"></div>
 </div>
-<label>Anotações da sessão</label><textarea id="regNotas" rows="4" placeholder="Como foi a sessão, o que foi trabalhado, observações importantes..."></textarea>
-<label>Próximos passos</label><textarea id="regProx" rows="2" placeholder="Combinados, tarefas, o que retomar na próxima sessão..."></textarea>
-<p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
-<button class="btn" id="salvarRegistro">Salvar registro</button>
-<button class="btn ghost" id="imprimir">Imprimir histórico</button></p>
-<p class="muted" id="regOk"></p>
+<label for="fObs">Observações iniciais</label>
+<textarea id="fObs" rows="3" placeholder="Queixa inicial, escola, medicação, o que for importante lembrar..."></textarea>
+<p class="acoes">
+<button class="btn" type="submit" id="salvarFicha">Salvar cadastro</button>
+<button class="btn ghost" type="button" id="cancelarFicha">Cancelar</button></p>
+<p class="muted" id="fichaOk" style="text-align:center"></p>
+</form>
+
+<hr class="divisor">
+<h3 class="subtitulo" id="registrarTitulo">Registrar atendimento</h3>
+<label for="regPaciente">Paciente</label><select id="regPaciente"></select>
+<div class="grid2">
+<div><label for="regData">Data da sessão</label><input type="date" id="regData"></div>
+<div><label for="regTipo">Tipo</label><select id="regTipo"><option>Sessão de psicoterapia</option><option>Primeira conversa</option><option>Orientação aos responsáveis</option><option>Atendimento on-line</option><option>Avaliação</option></select></div>
+</div>
+<label for="regNotas">Anotações da sessão</label><textarea id="regNotas" rows="4" placeholder="Como foi a sessão, o que foi trabalhado, observações importantes..."></textarea>
+<label for="regProx">Próximos passos</label><textarea id="regProx" rows="2" placeholder="Combinados, tarefas, o que retomar na próxima sessão..."></textarea>
+<p class="acoes">
+<button class="btn" id="salvarRegistro" type="button">Salvar registro no histórico</button>
+<button class="btn ghost" id="imprimir" type="button">Imprimir ficha e histórico</button></p>
+<p class="muted" id="regOk" style="text-align:center"></p>
 <div id="historico"></div></div>
 
 <div class="card"><h2>Seus dias e horários</h2>
@@ -120,7 +180,7 @@ img{max-width:100%;height:auto}
 </div>
 <div id="printArea"></div>
 </div>
-<script src="assets/js/logo.js"></script><script src="assets/js/novidades.js"></script><script>
+<script src="assets/js/logo.js"></script><script src="assets/js/borboleta.js"></script><script src="assets/js/novidades.js"></script><script>
 document.querySelectorAll('[data-logo]').forEach(i=>i.src=window.ANA_LOGO);
 document.querySelectorAll('[data-logo-completa]').forEach(i=>i.src=window.ANA_LOGO_COMPLETA);
 document.querySelectorAll('[data-borboleta]').forEach(i=>i.src=window.ANA_BORBOLETA);
@@ -188,54 +248,180 @@ salvarCfg.onclick=()=>{const c=cfg();
 bloqAdd.onclick=()=>{if(!bloqData.value)return;const c=cfg();
  if(!c.bloqueios.includes(bloqData.value))c.bloqueios.push(bloqData.value);
  saveCfg(c);renderAll()};
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function idadeDe(nasc){
+ if(!nasc)return'';
+ const n=new Date(nasc+'T12:00:00'),h=new Date();
+ let anos=h.getFullYear()-n.getFullYear(),meses=h.getMonth()-n.getMonth();
+ if(h.getDate()<n.getDate())meses--;
+ if(meses<0){anos--;meses+=12}
+ if(anos<0)return'';
+ if(anos===0)return meses+(meses===1?' mês':' meses');
+ return anos+(anos===1?' ano':' anos')+(meses?' e '+meses+(meses===1?' mês':' meses'):'');
+}
+function fichasDe(p){if(!Array.isArray(p.fichas))p.fichas=[];return p.fichas}
+function fichaDe(nome){return fichasDe(pront()).find(f=>f.nome===nome)||null}
 function nomesPacientes(){
  const p=pront(),set=new Set(p.pacientes);
+ fichasDe(p).forEach(f=>set.add(f.nome));
  bookings().forEach(b=>{if(b.nome)set.add(b.nome)});
  p.registros.forEach(r=>set.add(r.paciente));
  return[...set].sort((a,b)=>a.localeCompare(b,'pt-BR'));
 }
+function regsDe(nome){
+ return pront().registros.filter(r=>r.paciente===nome)
+  .sort((a,b)=>(b.data+String(b.id)).localeCompare(a.data+String(a.id)));
+}
+let editandoNome=null; // null = cadastro novo; nome = editando ficha existente
 function renderPront(){
  const nomes=nomesPacientes();
+ if(pacienteSel&&!nomes.includes(pacienteSel))pacienteSel='';
  if(!pacienteSel&&nomes.length)pacienteSel=nomes[0];
- pacientes.innerHTML=nomes.length?nomes.map(n=>`<button type="button" class="paciente ${n===pacienteSel?'on':''}" data-n="${n.replace(/"/g,'&quot;')}">${n}</button>`).join('')
- :'<span class="muted">Nenhum paciente ainda. Adicione o primeiro aqui embaixo.</span>';
- pacientes.querySelectorAll('.paciente').forEach(b=>b.onclick=()=>{pacienteSel=b.dataset.n;renderPront()});
- regPaciente.innerHTML=nomes.map(n=>`<option ${n===pacienteSel?'selected':''}>${n}</option>`).join('');
+ const termo=(buscaPaciente.value||'').trim().toLocaleLowerCase('pt-BR');
+ const visiveis=termo?nomes.filter(n=>n.toLocaleLowerCase('pt-BR').includes(termo)):nomes;
+ pacientes.innerHTML=visiveis.length?visiveis.map(n=>{
+  const f=fichaDe(n),q=regsDe(n).length;
+  const partes=[];
+  if(f&&f.nascimento)partes.push(idadeDe(f.nascimento));
+  if(f&&f.tipo)partes.push(f.tipo);
+  partes.push(q===0?'nenhum registro ainda':q+(q===1?' registro':' registros'));
+  return `<button type="button" class="pac-item ${n===pacienteSel?'on':''}" data-n="${esc(n)}">
+   <span><b>${esc(n)}</b><span class="sub">${esc(partes.join(' · '))}</span></span>
+   <span class="seta" aria-hidden="true">›</span></button>`}).join('')
+ :(nomes.length?'<p class="muted" style="text-align:center">Nenhum paciente encontrado com esse nome.</p>'
+ :'<p class="muted" style="text-align:center">Nenhum paciente cadastrado ainda. Toque em "Cadastrar novo paciente" para começar.</p>');
+ pacientes.querySelectorAll('.pac-item').forEach(b=>b.onclick=()=>{
+  pacienteSel=b.dataset.n;fecharForm();renderPront();
+  fichaArea.scrollIntoView({behavior:'smooth',block:'start'})});
+ regPaciente.innerHTML=nomes.map(n=>`<option ${n===pacienteSel?'selected':''}>${esc(n)}</option>`).join('');
  if(!regData.value)regData.value=new Date().toISOString().slice(0,10);
- const regs=pront().registros.filter(r=>r.paciente===pacienteSel)
-  .sort((a,b)=>(b.data+b.id).localeCompare(a.data+a.id));
- historico.innerHTML=pacienteSel?`<h2 style="margin-top:24px">Histórico de ${pacienteSel}</h2>`+
-  (regs.length?regs.map(r=>`<div class="registro"><b>${fmt(r.data)}</b> · ${r.tipo}
-   <p style="margin-top:6px">${r.notas.replace(/\n/g,'<br>')}</p>
-   ${r.prox?`<p class="prox"><b>Próximos passos:</b> ${r.prox.replace(/\n/g,'<br>')}</p>`:''}
-   <p style="margin-top:10px"><button class="btn ghost small" data-del="${r.id}">Excluir registro</button></p></div>`).join('')
-  :'<p class="muted">Nenhum registro ainda para este paciente.</p>'):'';
+ renderFicha();
+ const regs=pacienteSel?regsDe(pacienteSel):[];
+ historico.innerHTML=pacienteSel?`<h2 style="margin-top:24px">Histórico de ${esc(pacienteSel)}</h2>`+
+  (regs.length?regs.map(r=>`<div class="registro"><b>${fmt(r.data)}</b> · ${esc(r.tipo)}
+   <p style="margin-top:6px">${esc(r.notas).replace(/\n/g,'<br>')}</p>
+   ${r.prox?`<p class="prox"><b>Próximos passos:</b> ${esc(r.prox).replace(/\n/g,'<br>')}</p>`:''}
+   <p class="acoes" style="justify-content:flex-start"><button class="btn ghost small" data-del="${r.id}">Excluir registro</button></p></div>`).join('')
+  :'<p class="muted">Nenhum registro ainda. O primeiro atendimento registrado aparece aqui, atrelado a este paciente.</p>'):'';
  historico.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
   if(!confirm('Excluir este registro do prontuário?'))return;
   const p=pront();p.registros=p.registros.filter(r=>r.id!=b.dataset.del);savePront(p);renderPront()});
 }
-addPaciente.onclick=()=>{const nome=novoPaciente.value.trim();if(!nome)return;
- const p=pront();if(!p.pacientes.includes(nome))p.pacientes.push(nome);
- savePront(p);pacienteSel=nome;novoPaciente.value='';renderPront()};
+function dado(rotulo,valor){
+ return valor?`<div class="dado"><span>${rotulo}</span>${esc(valor)}</div>`:'';
+}
+function renderFicha(){
+ if(!pacienteSel){fichaArea.innerHTML='';return}
+ const f=fichaDe(pacienteSel);
+ if(!f){
+  fichaArea.innerHTML=`<div class="ficha"><h3>${esc(pacienteSel)}</h3>
+  <p class="muted" style="margin-top:6px">Este paciente ainda não tem ficha de cadastro completa. Complete os dados para deixar tudo organizado num lugar só.</p>
+  <p class="acoes"><button class="btn" type="button" id="completarFicha">Completar cadastro</button></p></div>`;
+  document.getElementById('completarFicha').onclick=()=>abrirForm(pacienteSel);
+  return;
+ }
+ const idade=idadeDe(f.nascimento);
+ const fone=(f.whatsapp||'').replace(/\D/g,'');
+ fichaArea.innerHTML=`<div class="ficha"><h3>Ficha de ${esc(f.nome)}</h3>
+ <div class="dados">
+ ${dado('Nascimento',f.nascimento?new Date(f.nascimento+'T12:00:00').toLocaleDateString('pt-BR')+(idade?' · '+idade:''):'')}
+ ${dado('Tipo de atendimento',f.tipo)}
+ ${dado('Responsável',f.responsavel)}
+ ${dado('WhatsApp',f.whatsapp)}
+ </div>
+ ${f.obs?`<div class="obs"><b>Observações iniciais</b><p style="margin-top:4px">${esc(f.obs).replace(/\n/g,'<br>')}</p></div>`:''}
+ <p class="acoes">
+ <button class="btn" type="button" id="editarFicha">Editar ficha</button>
+ ${fone.length>=10?`<a class="btn ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${fone.length<=11?'55'+fone:fone}">Abrir WhatsApp</a>`:''}
+ </p></div>`;
+ document.getElementById('editarFicha').onclick=()=>abrirForm(f.nome);
+}
+function abrirForm(nomeExistente){
+ editandoNome=nomeExistente||null;
+ const f=nomeExistente?fichaDe(nomeExistente):null;
+ fichaFormTitulo.textContent=nomeExistente?(f?'Editar ficha de '+nomeExistente:'Completar cadastro de '+nomeExistente):'Cadastro do paciente';
+ salvarFicha.textContent=nomeExistente?'Salvar alterações':'Salvar cadastro';
+ fNome.value=f?f.nome:(nomeExistente||'');
+ fNascimento.value=f?(f.nascimento||''):'';
+ fTipo.value=f&&f.tipo?f.tipo:'Psicoterapia infantojuvenil';
+ fResponsavel.value=f?(f.responsavel||''):'';
+ fWhatsapp.value=f?(f.whatsapp||''):'';
+ fObs.value=f?(f.obs||''):'';
+ fichaOk.textContent='';atualizaIdade();
+ fichaForm.style.display='block';
+ fichaForm.scrollIntoView({behavior:'smooth',block:'start'});
+ fNome.focus({preventScroll:true});
+}
+function fecharForm(){fichaForm.style.display='none';editandoNome=null}
+function atualizaIdade(){
+ const i=idadeDe(fNascimento.value);
+ fIdade.textContent=i?'Idade hoje: '+i+'.':'';
+}
+fNascimento.onchange=atualizaIdade;
+novoPacienteBtn.onclick=()=>abrirForm(null);
+cancelarFicha.onclick=()=>{fecharForm();renderPront()};
+buscaPaciente.oninput=renderPront;
+regPaciente.onchange=()=>{pacienteSel=regPaciente.value;fecharForm();renderPront()};
+fichaForm.onsubmit=e=>{
+ e.preventDefault();
+ const nome=fNome.value.trim();
+ if(!nome){fichaOk.textContent='Escreva o nome do paciente para salvar.';fNome.focus();return}
+ const p=pront(),fichas=fichasDe(p);
+ const donoDoNome=fichas.find(f=>f.nome.toLocaleLowerCase('pt-BR')===nome.toLocaleLowerCase('pt-BR'));
+ if(donoDoNome&&donoDoNome.nome!==editandoNome){
+  fichaOk.textContent='Já existe um paciente cadastrado com esse nome. Abra a ficha dele na lista para editar.';return}
+ const dados={nome,nascimento:fNascimento.value,tipo:fTipo.value,
+  responsavel:fResponsavel.value.trim(),whatsapp:fWhatsapp.value.trim(),obs:fObs.value.trim()};
+ let ficha=editandoNome?fichas.find(f=>f.nome===editandoNome):null;
+ if(ficha){
+  const nomeAntigo=ficha.nome;
+  Object.assign(ficha,dados);
+  if(nomeAntigo!==nome){
+   p.registros.forEach(r=>{if(r.paciente===nomeAntigo)r.paciente=nome});
+   p.pacientes=p.pacientes.map(n=>n===nomeAntigo?nome:n);
+  }
+ }else{
+  ficha={id:Date.now(),criadoEm:new Date().toISOString().slice(0,10),...dados};
+  fichas.push(ficha);
+  if(editandoNome&&editandoNome!==nome){
+   p.registros.forEach(r=>{if(r.paciente===editandoNome)r.paciente=nome});
+   p.pacientes=p.pacientes.map(n=>n===editandoNome?nome:n);
+  }
+ }
+ if(!p.pacientes.includes(nome))p.pacientes.push(nome);
+ p.registros.forEach(r=>{if(r.paciente===nome)r.pacienteId=ficha.id});
+ savePront(p);pacienteSel=nome;buscaPaciente.value='';
+ fecharForm();renderPront();
+ regOk.textContent='Cadastro de '+nome+' salvo. Os registros de atendimento ficam no histórico deste paciente.';
+ fichaArea.scrollIntoView({behavior:'smooth',block:'start'});
+};
 salvarRegistro.onclick=()=>{
  const paciente=regPaciente.value,notas=regNotas.value.trim();
- if(!paciente){regOk.textContent='Adicione um paciente primeiro.';return}
+ if(!paciente){regOk.textContent='Cadastre um paciente primeiro.';return}
  if(!notas){regOk.textContent='Escreva as anotações da sessão para salvar.';return}
- const p=pront();
- p.registros.push({id:Date.now(),paciente,data:regData.value,tipo:regTipo.value,notas,prox:regProx.value.trim()});
+ const p=pront(),f=fichasDe(p).find(x=>x.nome===paciente);
+ p.registros.push({id:Date.now(),paciente,pacienteId:f?f.id:null,data:regData.value,tipo:regTipo.value,notas,prox:regProx.value.trim()});
  savePront(p);pacienteSel=paciente;regNotas.value='';regProx.value='';
  regOk.textContent='Registro salvo no histórico de '+paciente+'.';renderPront()};
 imprimir.onclick=()=>{
- if(!pacienteSel){regOk.textContent='Escolha um paciente para imprimir o histórico.';return}
- const regs=pront().registros.filter(r=>r.paciente===pacienteSel)
-  .sort((a,b)=>(a.data+a.id).localeCompare(b.data+b.id));
+ if(!pacienteSel){regOk.textContent='Escolha um paciente para imprimir a ficha e o histórico.';return}
+ const f=fichaDe(pacienteSel),idade=f?idadeDe(f.nascimento):'';
+ const regs=regsDe(pacienteSel).slice().reverse();
  printArea.innerHTML=`<div class="cab"><h1>Ana Clara Alves — Psicóloga Infantojuvenil</h1>
  <p>CRP 13/14314 · Sousa, Marizópolis e on-line</p>
- <h2>Prontuário de acompanhamento — ${pacienteSel}</h2>
+ <h2>Ficha e prontuário de acompanhamento — ${esc(pacienteSel)}</h2>
  <p>Impresso em ${new Date().toLocaleDateString('pt-BR')}</p></div>`+
- (regs.length?regs.map(r=>`<div class="registro"><b>${fmt(r.data)}</b> · ${r.tipo}
-  <p>${r.notas.replace(/\n/g,'<br>')}</p>
-  ${r.prox?`<p><b>Próximos passos:</b> ${r.prox.replace(/\n/g,'<br>')}</p>`:''}</div>`).join('')
+ (f?`<div class="dados">
+ ${dado('Nascimento',f.nascimento?new Date(f.nascimento+'T12:00:00').toLocaleDateString('pt-BR')+(idade?' · '+idade:''):'')}
+ ${dado('Tipo de atendimento',f.tipo)}
+ ${dado('Responsável',f.responsavel)}
+ ${dado('WhatsApp',f.whatsapp)}
+ </div>${f.obs?`<p><b>Observações iniciais:</b> ${esc(f.obs).replace(/\n/g,'<br>')}</p>`:''}`
+ :'<p><i>Ficha de cadastro ainda não completada.</i></p>')+
+ '<h2>Histórico de atendimentos</h2>'+
+ (regs.length?regs.map(r=>`<div class="registro"><b>${fmt(r.data)}</b> · ${esc(r.tipo)}
+  <p>${esc(r.notas).replace(/\n/g,'<br>')}</p>
+  ${r.prox?`<p><b>Próximos passos:</b> ${esc(r.prox).replace(/\n/g,'<br>')}</p>`:''}</div>`).join('')
  :'<p>Nenhum registro ainda.</p>');
  window.print()};
 window.addEventListener('storage',()=>{renderAll();renderPront()});
