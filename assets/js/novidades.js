@@ -1,5 +1,8 @@
 // Novidades do painel — adicione itens novos no topo da lista, com id único.
 window.NOVIDADES=[
+ {id:'nicho-completo-2026-12-15',data:'15/12/2026',titulo:'Lembrete, check-in, link on-line e relatório de frequência',
+  texto:'Seu painel ganhou: lembrete/confirmação no WhatsApp com mensagem pronta (com o link da sessão on-line, que você edita aqui), lista de espera quando não houver horário livre, check-in pré-consulta na página, avaliação pós-atendimento só com a sua aprovação, sinal Pix configurável por você e um relatório de frequência com sessões do mês, faltas e taxa de presença. A página pública continua mostrando só os horários livres.',
+  comoUsar:'Nos próximos atendimentos, toque em “Lembrar / confirmar”. Configure o link on-line e o Pix (se quiser) no fim do painel. Os check-ins e a lista de espera aparecem aqui automaticamente.'},
  {id:'painel-resumo-status-2026-12-14',data:'14/12/2026',titulo:'Resumo do consultório e status das sessões',
   texto:'Seu painel agora abre com um resumo: pacientes cadastrados, sessões registradas, atendimentos próximos e sessões realizadas no mês. Cada atendimento pode ser marcado como confirmado, concluído, cancelado ou faltou, e cada registro do prontuário guarda o status da sessão (realizada, falta, cancelada ou remarcada). Também dá para buscar atendimentos, filtrar pacientes por tipo de atendimento e buscar dentro do histórico de cada paciente.',
   comoUsar:'O resumo fica no topo do painel e se atualiza sozinho. Para mudar o status de um atendimento, use a caixinha ao lado dele na lista; o status da sessão você escolhe ao registrar no prontuário. Tudo continua só aqui no painel, nada aparece na página pública.'},

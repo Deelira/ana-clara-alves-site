@@ -278,11 +278,12 @@ document.getElementById('confirmar').onclick=()=>{
  const all=bookings();all.push({id:Date.now(),data:selData,hora:selHora,servico:servico+' · '+selModo,nome,fone,obs,status:'reservado'});
  localStorage.setItem('ana_bookings',JSON.stringify(all));
  const dataFmt=new Date(selData+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
- const texto=`Olá, Ana Clara! Sou ${nome}. Acabei de reservar um horário na sua página: ${servico} (${selModo}), ${dataFmt} às ${selHora}.${obs?' '+obs:''} Meu WhatsApp é ${fone}. Pode confirmar, por favor?`;
- msg.textContent='Horário reservado! Abrindo seu WhatsApp para confirmar...';
+ const texto=`Olá, Ana Clara! Sou ${nome}. Acabei de reservar um horário na sua página: ${servico} (${selModo}), ${dataFmt} às ${selHora}.${obs?' '+obs:''} Meu WhatsApp é ${fone}. Pode confirmar, por favor? Aguardo a confirmação e o lembrete perto do dia.`;
+ msg.textContent='Horário reservado! Abrindo seu WhatsApp para confirmar. Você recebe a confirmação e um lembrete perto do dia.';
  renderDias();renderHoras();
  window.open('https://wa.me/5583988980051?text='+encodeURIComponent(texto),'_blank');
 };
 window.addEventListener('storage',()=>{renderDias();if(selData)renderHoras()});
 renderDias();
-</script></body></html>
+</script><script src="assets/js/nicho-plus.js"></script>
+</body></html>
